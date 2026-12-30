@@ -13,22 +13,24 @@
 
   <style>
     :root {
-      --bg-canvas: #f8fbff;        /* Blanco-celeste sólido (sin degradado) */
+      --bg-canvas: #f8fbff;
       --surface: #ffffff;
-      --sky-pastel: #cfe9ff;       /* Celeste pastel */
+      --sky-pastel: #cfe9ff;
       --sky-strong: #3b8ec9;
-      --pink-pastel: #ffd9e8;      /* Rosado pastel */
+      --pink-pastel: #ffd9e8;
       --pink-strong: #d95d8e;
-      --yellow-pastel: #fff1b8;    /* Amarillo pastel */
+      --yellow-pastel: #fff1b8;
       --yellow-strong: #c98a00;
       --mint-pastel: #d9f5e6;
       --wa-green: #1ea35a;
-      --ink: #2c3e50;              /* Gris carbón suave (no negro ni azul oscuro) */
+      --ink: #2c3e50;
       --muted: #6c7d8f;
       --border: #dfeaf5;
     }
 
     * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
@@ -36,9 +38,11 @@
       color: var(--ink);
       min-height: 100vh;
       overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
     }
 
-    /* Barra de carga pastel arriba al filtrar */
+    /* Barra de carga pastel superior */
     .top-progress {
       position: fixed;
       top: 0; left: 0;
@@ -59,27 +63,63 @@
       100% { left: 100%; width: 35%; }
     }
 
-    /* Navbar pastel limpia (sin botón de dueño) */
+    /* Navbar pastel limpia */
     .navbar-pastel {
       background-color: var(--surface);
       border-bottom: 3px solid var(--sky-pastel);
     }
 
-    /* Encabezado sólido con figuras pastel animadas */
+    .brand-logo-wrap {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background-color: var(--pink-pastel);
+      border: 2px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .brand-logo-wrap:hover {
+      transform: rotate(-6deg) scale(1.08);
+    }
+    .brand-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 3px;
+    }
+
+    .nav-contact-btn {
+      background-color: var(--yellow-pastel);
+      color: var(--yellow-strong);
+      border: 1.5px solid #f2dc85;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 6px 14px;
+      text-decoration: none;
+      transition: transform 0.2s ease;
+    }
+    .nav-contact-btn:hover {
+      color: var(--yellow-strong);
+      transform: translateY(-2px);
+    }
+
+    /* Encabezado sólido con figuras animadas */
     .header-pastel {
       position: relative;
       background-color: var(--sky-pastel);
       border-bottom: 2px solid var(--border);
-      padding: 2.8rem 0 4.3rem;
+      padding: 2.2rem 0 3.8rem;
       overflow: hidden;
     }
 
-    .shape {
-      position: absolute;
-      pointer-events: none;
-    }
+    .shape { position: absolute; pointer-events: none; }
     .shape-pink {
-      width: 130px; height: 130px;
+      width: 120px; height: 120px;
       border-radius: 50%;
       background-color: var(--pink-pastel);
       border: 3px solid var(--surface);
@@ -87,25 +127,25 @@
       animation: bounceSlow 4.2s ease-in-out infinite;
     }
     .shape-yellow {
-      width: 78px; height: 78px;
-      border-radius: 22px;
+      width: 72px; height: 72px;
+      border-radius: 20px;
       background-color: var(--yellow-pastel);
       border: 3px solid var(--surface);
-      bottom: 18px; right: 22%;
+      bottom: 16px; right: 22%;
       animation: spinSlow 9s linear infinite;
     }
     .shape-mint {
-      width: 120px; height: 42px;
+      width: 110px; height: 38px;
       border-radius: 999px;
       background-color: var(--mint-pastel);
       border: 3px solid var(--surface);
-      top: 28px; left: 54%;
+      top: 24px; left: 54%;
       animation: slideSoft 4.8s ease-in-out infinite;
     }
 
     @keyframes bounceSlow {
       0%, 100% { transform: translateY(0) scale(1); }
-      50%      { transform: translateY(18px) scale(1.07); }
+      50%      { transform: translateY(16px) scale(1.07); }
     }
     @keyframes spinSlow {
       from { transform: rotate(0deg); }
@@ -113,7 +153,7 @@
     }
     @keyframes slideSoft {
       0%, 100% { transform: translateX(0); }
-      50%      { transform: translateX(24px); }
+      50%      { transform: translateX(22px); }
     }
 
     .pill-pastel {
@@ -124,31 +164,44 @@
       color: var(--yellow-strong);
       border: 1.5px solid #f2dc85;
       font-weight: 700;
-      font-size: 0.82rem;
-      padding: 6px 14px;
+      font-size: 0.8rem;
+      padding: 5px 13px;
       border-radius: 999px;
       animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
     }
 
-    /* Barra de filtros */
+    /* Barra de filtros desplegable en celular */
     .filter-card {
       background-color: var(--surface);
       border: 2px solid var(--border);
       border-radius: 20px;
-      padding: 1rem;
-      margin-top: -2.4rem;
+      padding: 0.9rem;
+      margin-top: -2.2rem;
       position: relative;
       z-index: 10;
-      box-shadow: 0 10px 0 var(--pink-pastel);
+      box-shadow: 0 9px 0 var(--pink-pastel);
       animation: popIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
     }
+
+    .btn-toggle-filtros {
+      background-color: var(--sky-pastel);
+      color: var(--ink);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 0.58rem 0.95rem;
+      white-space: nowrap;
+      transition: transform 0.2s ease;
+    }
+    .btn-toggle-filtros:active { transform: scale(0.96); }
 
     .filter-card .form-control,
     .filter-card .form-select {
       border-radius: 14px;
       border: 2px solid var(--border);
       background-color: var(--bg-canvas);
-      padding: 0.62rem 0.95rem;
+      padding: 0.58rem 0.9rem;
       color: var(--ink);
       transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
     }
@@ -157,14 +210,14 @@
       background-color: var(--surface);
       border-color: var(--pink-strong);
       box-shadow: 0 0 0 4px var(--pink-pastel);
-      transform: translateY(-2px);
+      transform: translateY(-1px);
     }
 
     /* Tarjetas con animaciones notorias */
     .game-card {
       background-color: var(--surface);
       border: 2px solid var(--border);
-      border-radius: 22px;
+      border-radius: 20px;
       overflow: hidden;
       cursor: pointer;
       opacity: 0;
@@ -174,17 +227,15 @@
                   border-color 0.28s ease;
     }
     .game-card:hover {
-      transform: translateY(-10px) scale(1.02);
+      transform: translateY(-8px) scale(1.02);
       border-color: var(--pink-strong);
-      box-shadow: 0 12px 0 var(--yellow-pastel), 0 18px 26px rgba(44, 62, 80, 0.1);
+      box-shadow: 0 10px 0 var(--yellow-pastel), 0 16px 24px rgba(44, 62, 80, 0.1);
     }
-    .game-card:active {
-      transform: translateY(-3px) scale(0.99);
-    }
+    .game-card:active { transform: translateY(-2px) scale(0.99); }
 
     @keyframes cardBounce {
-      0%   { opacity: 0; transform: translateY(28px) scale(0.94); }
-      70%  { opacity: 1; transform: translateY(-6px) scale(1.015); }
+      0%   { opacity: 0; transform: translateY(26px) scale(0.94); }
+      70%  { opacity: 1; transform: translateY(-5px) scale(1.015); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
     @keyframes popIn {
@@ -194,9 +245,12 @@
 
     .img-box {
       position: relative;
-      height: 196px;
+      height: 185px;
       background-color: var(--sky-pastel);
       overflow: hidden;
+    }
+    @media (max-width: 576px) {
+      .img-box { height: 150px; }
     }
     .img-box img {
       width: 100%;
@@ -204,89 +258,126 @@
       object-fit: cover;
       transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .game-card:hover .img-box img {
-      transform: scale(1.12) rotate(-1.5deg);
-    }
+    .game-card:hover .img-box img { transform: scale(1.1) rotate(-1deg); }
 
     .tag-cat {
       position: absolute;
-      bottom: 10px;
-      left: 10px;
+      bottom: 8px;
+      left: 8px;
       background-color: var(--surface);
       color: var(--sky-strong);
       border: 1.5px solid var(--sky-pastel);
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 10px;
-      transition: transform 0.25s ease;
-    }
-    .game-card:hover .tag-cat {
-      transform: translateX(4px);
     }
 
     .tag-exp {
       position: absolute;
-      top: 10px;
-      right: 10px;
+      top: 8px;
+      right: 8px;
       background-color: var(--yellow-pastel);
       color: var(--yellow-strong);
       border: 1.5px solid #f2dc85;
-      font-size: 0.7rem;
+      font-size: 0.66rem;
       font-weight: 800;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 10px;
       animation: pulsePastel 2.2s ease-in-out infinite;
     }
     @keyframes pulsePastel {
       0%, 100% { transform: scale(1); }
-      50%      { transform: scale(1.09); }
+      50%      { transform: scale(1.08); }
     }
 
     .spec-chip {
       background-color: var(--pink-pastel);
       color: var(--pink-strong);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
-      padding: 3px 9px;
+      padding: 2px 8px;
       border-radius: 999px;
     }
 
-    .price-val {
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: var(--ink);
-    }
-    .price-val small {
-      color: var(--sky-strong);
-      font-weight: 700;
-    }
+    .price-val { font-size: 1.15rem; font-weight: 800; color: var(--ink); }
+    .price-val small { color: var(--sky-strong); font-weight: 700; }
 
     .btn-wa-pastel {
       background-color: var(--wa-green);
       color: #fff;
       border: none;
       border-radius: 12px;
-      padding: 0.45rem 0.92rem;
+      padding: 0.4rem 0.85rem;
       font-weight: 700;
-      font-size: 0.84rem;
+      font-size: 0.8rem;
       transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease;
     }
     .btn-wa-pastel:hover {
       background-color: #178448;
       color: #fff;
-      transform: translateY(-2px) scale(1.06);
+      transform: translateY(-2px) scale(1.05);
     }
 
     .btn-page-pastel {
       border-radius: 14px;
       font-weight: 700;
-      padding: 0.5rem 1.3rem;
+      padding: 0.5rem 1.25rem;
       border: 2px solid var(--border);
       transition: transform 0.2s ease;
     }
-    .btn-page-pastel:not(:disabled):hover {
-      transform: translateY(-2px);
+    .btn-page-pastel:not(:disabled):hover { transform: translateY(-2px); }
+
+    /* Apartado de Contacto pastel */
+    .contact-card {
+      background-color: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 10px 0 var(--sky-pastel);
+    }
+
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      border-radius: 14px;
+      padding: 0.7rem 1.2rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border: 2px solid transparent;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .social-pill:hover { transform: translateY(-3px) scale(1.03); }
+
+    .social-wa {
+      background-color: var(--mint-pastel);
+      color: #146c3b;
+      border-color: #a9e3c4;
+    }
+    .social-tiktok {
+      background-color: var(--pink-pastel);
+      color: var(--pink-strong);
+      border-color: #f4b6cf;
+    }
+    .social-ig {
+      background-color: var(--yellow-pastel);
+      color: var(--yellow-strong);
+      border-color: #f2dc85;
+    }
+    .social-fb {
+      background-color: var(--sky-pastel);
+      color: var(--sky-strong);
+      border-color: #a9d5fa;
+    }
+
+    /* Footer */
+    .footer-pastel {
+      background-color: var(--surface);
+      border-top: 3px solid var(--pink-pastel);
+      color: var(--muted);
+      margin-top: auto;
     }
 
     .empty-box {
@@ -297,45 +388,28 @@
       text-align: center;
       animation: popIn 0.35s ease both;
     }
-    .brand-logo-wrap {
-        width: 44px;
-        height: 44px;
-        border-radius: 14px;
-        background-color: var(--pink-pastel);
-        border: 2px solid var(--border);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        overflow: hidden;
-        flex-shrink: 0;
-        transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-    .brand-logo-wrap:hover {
-        transform: rotate(-6deg) scale(1.08);
-    }
-    .brand-logo-wrap img {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-        padding: 3px;
-    }
   </style>
 </head>
 <body>
 
   <div id="top-progress" class="top-progress"></div>
 
+  <!-- Navbar -->
   <nav class="navbar navbar-pastel sticky-top">
     <div class="container">
-        <a class="navbar-brand fw-extrabold d-flex align-items-center gap-2" href="./index.html" style="font-weight:800;color:var(--ink);">
+      <a class="navbar-brand fw-extrabold d-flex align-items-center gap-2 mb-0" href="./index.html" style="font-weight:800;color:var(--ink);">
         <span id="brand-logo-box" class="brand-logo-wrap">
-            <i class="bi bi-dice-5-fill" style="color:var(--pink-strong);"></i>
+          <i class="bi bi-dice-5-fill" style="color:var(--pink-strong);"></i>
         </span>
         <span id="brand-name">Juegos de Mesa</span>
-        </a>
+      </a>
+      <a href="#contacto" class="nav-contact-btn">
+        <i class="bi bi-chat-dots-fill me-1"></i> Contacto
+      </a>
     </div>
   </nav>
 
+  <!-- Hero -->
   <header class="header-pastel">
     <span class="shape shape-pink"></span>
     <span class="shape shape-yellow"></span>
@@ -344,49 +418,58 @@
       <div class="pill-pastel mb-2">
         <i class="bi bi-sparkles"></i> Catálogo en vivo
       </div>
-      <h1 class="fw-extrabold mb-1" style="font-weight:800;font-size:clamp(1.8rem,4vw,2.6rem);color:var(--ink);">
+      <h1 id="hero-title" class="fw-extrabold mb-1" style="font-weight:800;font-size:clamp(1.65rem,4vw,2.5rem);color:var(--ink);">
         Catálogo de Juegos de Mesa
       </h1>
-      <p class="mb-0" style="max-width:520px;color:var(--muted);">
+      <p id="hero-subtitle" class="mb-0" style="max-width:520px;color:var(--muted);">
         Filtra por categoría, jugadores o precio y pide directo por WhatsApp.
       </p>
     </div>
   </header>
 
   <main class="container pb-5">
+    <!-- Filtros (desplegables en celular) -->
     <section class="filter-card mb-4">
-      <div class="row g-2 align-items-center">
-        <div class="col-md-5">
-          <div class="position-relative">
-            <i class="bi bi-search position-absolute top-50 start-0 translate-middle-y ms-3" style="color:var(--muted);"></i>
-            <input id="buscar" type="search" class="form-control ps-5" placeholder="Buscar por nombre..." />
+      <div class="d-flex gap-2 align-items-center">
+        <div class="position-relative flex-grow-1">
+          <i class="bi bi-search position-absolute top-50 start-0 translate-middle-y ms-3" style="color:var(--muted);"></i>
+          <input id="buscar" type="search" class="form-control ps-5" placeholder="Buscar por nombre..." />
+        </div>
+        <button class="btn btn-toggle-filtros d-md-none" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFiltros" aria-expanded="false" aria-controls="collapseFiltros">
+          <i class="bi bi-sliders2 me-1"></i> Filtros
+        </button>
+      </div>
+
+      <div id="collapseFiltros" class="collapse d-md-block">
+        <div class="row g-2 pt-2 pt-md-2">
+          <div class="col-12 col-md-4">
+            <select id="filtro-categoria" class="form-select">
+              <option value="">Todas las categorías</option>
+            </select>
           </div>
-        </div>
-        <div class="col-md-3">
-          <select id="filtro-categoria" class="form-select">
-            <option value="">Todas las categorías</option>
-          </select>
-        </div>
-        <div class="col-md-2">
-          <select id="filtro-jugadores" class="form-select">
-            <option value="">Jugadores</option>
-            <option value="2">2 jugadores</option>
-            <option value="4">Hasta 4 jug.</option>
-            <option value="6">6+ jugadores</option>
-          </select>
-        </div>
-        <div class="col-md-2">
-          <select id="orden" class="form-select">
-            <option value="recientes">Recientes</option>
-            <option value="precio_asc">Menor precio</option>
-            <option value="precio_desc">Mayor precio</option>
-          </select>
+          <div class="col-6 col-md-4">
+            <select id="filtro-jugadores" class="form-select">
+              <option value="">Jugadores (todos)</option>
+              <option value="2">2 jugadores</option>
+              <option value="4">Hasta 4 jug.</option>
+              <option value="6">6+ jugadores</option>
+            </select>
+          </div>
+          <div class="col-6 col-md-4">
+            <select id="orden" class="form-select">
+              <option value="recientes">Más recientes</option>
+              <option value="precio_asc">Menor precio</option>
+              <option value="precio_desc">Mayor precio</option>
+            </select>
+          </div>
         </div>
       </div>
     </section>
 
-    <div id="grid-juegos" class="row g-4"></div>
+    <!-- Grid de Juegos -->
+    <div id="grid-juegos" class="row g-3 g-md-4"></div>
 
+    <!-- Paginación -->
     <div class="d-flex justify-content-center align-items-center gap-3 mt-5">
       <button id="btn-prev" class="btn btn-page-pastel" style="background-color:var(--surface);color:var(--ink);" disabled>
         <i class="bi bi-arrow-left me-1"></i> Anterior
@@ -396,7 +479,32 @@
         Siguiente <i class="bi bi-arrow-right ms-1"></i>
       </button>
     </div>
+
+    <!-- Apartado de Contacto y Redes -->
+    <section id="contacto" class="mt-5 pt-2">
+      <div class="contact-card text-center">
+        <span class="pill-pastel mb-2">
+          <i class="bi bi-heart-fill"></i> ¡Hablemos!
+        </span>
+        <h3 class="fw-extrabold mb-1" style="font-weight:800;">Contacto y Redes Sociales</h3>
+        <p class="small mb-4" style="color:var(--muted);">
+          ¿Buscas un juego en específico o quieres coordinar tu entrega? Escríbenos o síguenos.
+        </p>
+
+        <div id="redes-wrap" class="d-flex flex-wrap justify-content-center gap-2 gap-md-3 mb-3"></div>
+
+        <div id="info-extra-contacto" class="d-flex flex-wrap justify-content-center gap-3 small pt-2" style="color:var(--muted);"></div>
+      </div>
+    </section>
   </main>
+
+  <!-- Footer -->
+  <footer class="footer-pastel py-3">
+    <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small">
+      <div><strong id="footer-brand" style="color:var(--ink);">Juegos de Mesa</strong> · Todos los derechos reservados</div>
+      <div id="footer-year"></div>
+    </div>
+  </footer>
 
   <!-- Modal detalle -->
   <div class="modal fade" id="modalJuego" tabindex="-1" aria-hidden="true">
@@ -404,7 +512,7 @@
       <div class="modal-content border-0 rounded-4 overflow-hidden shadow-lg">
         <div class="row g-0">
           <div class="col-md-6" style="background-color:var(--sky-pastel);">
-            <img id="m-img" src="" class="w-100 h-100" style="object-fit:cover;min-height:280px;" alt="" />
+            <img id="m-img" src="" class="w-100 h-100" style="object-fit:cover;min-height:260px;" alt="" />
           </div>
           <div class="col-md-6 p-4 d-flex flex-column" style="background-color:var(--surface);">
             <div class="d-flex justify-content-between align-items-start mb-2">
@@ -416,7 +524,7 @@
             <p id="m-desc" class="small flex-grow-1" style="color:var(--muted);"></p>
             <div class="d-flex justify-content-between align-items-center pt-3 border-top">
               <div id="m-precio" class="price-val"></div>
-              <a id="m-wa" href="#" target="_blank" class="btn btn-wa-pastel px-4 py-2">
+              <a id="m-wa" href="#" target="_blank" rel="noopener" class="btn btn-wa-pastel px-4 py-2">
                 <i class="bi bi-whatsapp me-1"></i> Pedir ahora
               </a>
             </div>
@@ -433,6 +541,56 @@
     let juegosActuales = [];
     const modal = new bootstrap.Modal(document.getElementById("modalJuego"));
     const progressBar = document.getElementById("top-progress");
+
+    function aplicarMarca() {
+      const nombre = typeof TIENDA_NOMBRE !== "undefined" && TIENDA_NOMBRE ? TIENDA_NOMBRE : "Catálogo";
+      document.title = nombre;
+      document.getElementById("brand-name").textContent = nombre;
+      document.getElementById("hero-title").textContent = nombre;
+      document.getElementById("footer-brand").textContent = nombre;
+      document.getElementById("footer-year").textContent = `© ${new Date().getFullYear()} · Pedidos por WhatsApp`;
+
+      if (typeof TIENDA_SUBTITULO !== "undefined" && TIENDA_SUBTITULO) {
+        document.getElementById("hero-subtitle").textContent = TIENDA_SUBTITULO;
+      }
+
+      if (typeof TIENDA_LOGO_URL !== "undefined" && TIENDA_LOGO_URL) {
+        const box = document.getElementById("brand-logo-box");
+        const img = document.createElement("img");
+        img.src = TIENDA_LOGO_URL;
+        img.alt = `Logo ${nombre}`;
+        img.onload = () => {
+          box.style.backgroundColor = "#ffffff";
+          box.replaceChildren(img);
+        };
+      }
+
+      // Renderizar redes y contacto desde config.js
+      const redes = [];
+      if (typeof WHATSAPP_NUMERO !== "undefined" && WHATSAPP_NUMERO) {
+        const msg = encodeURIComponent(`Hola ${nombre}, quiero consultar sobre sus juegos de mesa.`);
+        redes.push(`<a class="social-pill social-wa" href="https://wa.me/${WHATSAPP_NUMERO}?text=${msg}" target="_blank" rel="noopener"><i class="bi bi-whatsapp fs-5"></i> WhatsApp</a>`);
+      }
+      if (typeof TIENDA_TIKTOK !== "undefined" && TIENDA_TIKTOK) {
+        redes.push(`<a class="social-pill social-tiktok" href="${TIENDA_TIKTOK}" target="_blank" rel="noopener"><i class="bi bi-tiktok fs-5"></i> TikTok</a>`);
+      }
+      if (typeof TIENDA_INSTAGRAM !== "undefined" && TIENDA_INSTAGRAM) {
+        redes.push(`<a class="social-pill social-ig" href="${TIENDA_INSTAGRAM}" target="_blank" rel="noopener"><i class="bi bi-instagram fs-5"></i> Instagram</a>`);
+      }
+      if (typeof TIENDA_FACEBOOK !== "undefined" && TIENDA_FACEBOOK) {
+        redes.push(`<a class="social-pill social-fb" href="${TIENDA_FACEBOOK}" target="_blank" rel="noopener"><i class="bi bi-facebook fs-5"></i> Facebook</a>`);
+      }
+      document.getElementById("redes-wrap").innerHTML = redes.join("");
+
+      const extras = [];
+      if (typeof TIENDA_UBICACION !== "undefined" && TIENDA_UBICACION) {
+        extras.push(`<span><i class="bi bi-geo-alt-fill me-1" style="color:var(--pink-strong);"></i>${TIENDA_UBICACION}</span>`);
+      }
+      if (typeof TIENDA_HORARIO !== "undefined" && TIENDA_HORARIO) {
+        extras.push(`<span><i class="bi bi-clock-fill me-1" style="color:var(--sky-strong);"></i>${TIENDA_HORARIO}</span>`);
+      }
+      document.getElementById("info-extra-contacto").innerHTML = extras.join("");
+    }
 
     async function cargarCategorias() {
       const { data } = await sb.from("categorias").select("id, nombre").order("nombre");
@@ -505,7 +663,7 @@
             <div class="empty-box">
               <i class="bi bi-dice-3 display-4" style="color:var(--sky-strong);"></i>
               <h5 class="mt-3 fw-bold">No hay juegos que coincidan</h5>
-              <p class="mb-0" style="color:var(--muted);">Cambia los filtros o añade juegos desde tu enlace de administración.</p>
+              <p class="mb-0" style="color:var(--muted);">Prueba cambiando la búsqueda o los filtros.</p>
             </div>
           </div>`;
       } else {
@@ -523,19 +681,19 @@
                   <span class="tag-cat">${j.categorias?.nombre || "General"}</span>
                   ${j.es_expansion ? `<span class="tag-exp">Expansión</span>` : ""}
                 </div>
-                <div class="p-3 d-flex flex-column flex-grow-1">
-                  <h6 class="fw-bold mb-2 text-truncate" title="${j.nombre}">${j.nombre}</h6>
+                <div class="p-2 p-sm-3 d-flex flex-column flex-grow-1">
+                  <h6 class="fw-bold mb-1 text-truncate" title="${j.nombre}">${j.nombre}</h6>
                   <div class="d-flex flex-wrap gap-1 mb-2">
                     ${j.jugadores_min && j.jugadores_max ? `<span class="spec-chip"><i class="bi bi-people-fill"></i> ${j.jugadores_min}-${j.jugadores_max}</span>` : ""}
                     ${j.duracion_min ? `<span class="spec-chip"><i class="bi bi-clock-fill"></i> ${j.duracion_min}m</span>` : ""}
                   </div>
-                  <p class="small flex-grow-1 mb-3" style="color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">
+                  <p class="small flex-grow-1 mb-2 d-none d-sm-block" style="color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">
                     ${j.descripcion || "Juego de mesa disponible en tienda."}
                   </p>
-                  <div class="d-flex justify-content-between align-items-center mt-auto">
+                  <div class="d-flex justify-content-between align-items-center mt-auto gap-1">
                     <div class="price-val">${Number(j.precio).toFixed(0)} <small>Bs</small></div>
-                    <a href="${waUrl}" target="_blank" class="btn btn-wa-pastel" onclick="event.stopPropagation()">
-                      <i class="bi bi-whatsapp me-1"></i> Pedir
+                    <a href="${waUrl}" target="_blank" rel="noopener" class="btn btn-wa-pastel" onclick="event.stopPropagation()">
+                      <i class="bi bi-whatsapp"></i><span class="d-none d-sm-inline ms-1">Pedir</span>
                     </a>
                   </div>
                 </div>
@@ -557,26 +715,8 @@
     });
     document.getElementById("btn-prev").addEventListener("click", () => { pagina--; cargarJuegos(); });
     document.getElementById("btn-next").addEventListener("click", () => { pagina++; cargarJuegos(); });
-    
-    function aplicarMarca() {
-        const nombre = typeof TIENDA_NOMBRE !== "undefined" && TIENDA_NOMBRE ? TIENDA_NOMBRE : "Catálogo";
-        document.title = nombre;
-        document.getElementById("brand-name").textContent = nombre;
 
-        if (typeof TIENDA_SUBTITULO !== "undefined" && TIENDA_SUBTITULO) {
-            const sub = document.querySelector(".header-pastel p");
-            if (sub) sub.textContent = TIENDA_SUBTITULO;
-        }
-
-        if (typeof TIENDA_LOGO_URL !== "undefined" && TIENDA_LOGO_URL) {
-            const box = document.getElementById("brand-logo-box");
-            box.style.backgroundColor = "#ffffff";
-            box.innerHTML = `<img src="${TIENDA_LOGO_URL}" alt="Logo ${nombre}" onerror="this.parentElement.style.backgroundColor='var(--pink-pastel)';this.parentElement.innerHTML='<i class=\\'bi bi-dice-5-fill\\' style=\\'color:var(--pink-strong);\\'></i>';" />`;
-        }
-    }
-
-aplicarMarca();
-
+    aplicarMarca();
     cargarCategorias().then(cargarJuegos);
   </script>
 </body>
