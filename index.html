@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo de Juegos de Mesa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./config.js"></script>
+
+  <style>
+    :root {
+      --bg-canvas: #f8fbff;        /* Blanco-celeste sólido (sin degradado) */
+      --surface: #ffffff;
+      --sky-pastel: #cfe9ff;       /* Celeste pastel */
+      --sky-strong: #3b8ec9;
+      --pink-pastel: #ffd9e8;      /* Rosado pastel */
+      --pink-strong: #d95d8e;
+      --yellow-pastel: #fff1b8;    /* Amarillo pastel */
+      --yellow-strong: #c98a00;
+      --mint-pastel: #d9f5e6;
+      --wa-green: #1ea35a;
+      --ink: #2c3e50;              /* Gris carbón suave (no negro ni azul oscuro) */
+      --muted: #6c7d8f;
+      --border: #dfeaf5;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Barra de carga pastel arriba al filtrar */
+    .top-progress {
+      position: fixed;
+      top: 0; left: 0;
+      height: 4px;
+      width: 0%;
+      background-color: var(--pink-strong);
+      z-index: 2000;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .top-progress.active {
+      opacity: 1;
+      animation: progressSweep 1s ease-in-out infinite;
+    }
+    @keyframes progressSweep {
+      0%   { left: -35%; width: 35%; }
+      50%  { left: 30%;  width: 55%; }
+      100% { left: 100%; width: 35%; }
+    }
+
+    /* Navbar pastel limpia (sin botón de dueño) */
+    .navbar-pastel {
+      background-color: var(--surface);
+      border-bottom: 3px solid var(--sky-pastel);
+    }
+
+    /* Encabezado sólido con figuras pastel animadas */
+    .header-pastel {
+      position: relative;
+      background-color: var(--sky-pastel);
+      border-bottom: 2px solid var(--border);
+      padding: 2.8rem 0 4.3rem;
+      overflow: hidden;
+    }
+
+    .shape {
+      position: absolute;
+      pointer-events: none;
+    }
+    .shape-pink {
+      width: 130px; height: 130px;
+      border-radius: 50%;
+      background-color: var(--pink-pastel);
+      border: 3px solid var(--surface);
+      top: -28px; right: 7%;
+      animation: bounceSlow 4.2s ease-in-out infinite;
+    }
+    .shape-yellow {
+      width: 78px; height: 78px;
+      border-radius: 22px;
+      background-color: var(--yellow-pastel);
+      border: 3px solid var(--surface);
+      bottom: 18px; right: 22%;
+      animation: spinSlow 9s linear infinite;
+    }
+    .shape-mint {
+      width: 120px; height: 42px;
+      border-radius: 999px;
+      background-color: var(--mint-pastel);
+      border: 3px solid var(--surface);
+      top: 28px; left: 54%;
+      animation: slideSoft 4.8s ease-in-out infinite;
+    }
+
+    @keyframes bounceSlow {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50%      { transform: translateY(18px) scale(1.07); }
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    @keyframes slideSoft {
+      0%, 100% { transform: translateX(0); }
+      50%      { transform: translateX(24px); }
+    }
+
+    .pill-pastel {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background-color: var(--yellow-pastel);
+      color: var(--yellow-strong);
+      border: 1.5px solid #f2dc85;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    /* Barra de filtros */
+    .filter-card {
+      background-color: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 1rem;
+      margin-top: -2.4rem;
+      position: relative;
+      z-index: 10;
+      box-shadow: 0 10px 0 var(--pink-pastel);
+      animation: popIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    .filter-card .form-control,
+    .filter-card .form-select {
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background-color: var(--bg-canvas);
+      padding: 0.62rem 0.95rem;
+      color: var(--ink);
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .filter-card .form-control:focus,
+    .filter-card .form-select:focus {
+      background-color: var(--surface);
+      border-color: var(--pink-strong);
+      box-shadow: 0 0 0 4px var(--pink-pastel);
+      transform: translateY(-2px);
+    }
+
+    /* Tarjetas con animaciones notorias */
+    .game-card {
+      background-color: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      cursor: pointer;
+      opacity: 0;
+      animation: cardBounce 0.55s cubic-bezier(0.22, 1.25, 0.36, 1) forwards;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  box-shadow 0.28s ease,
+                  border-color 0.28s ease;
+    }
+    .game-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      border-color: var(--pink-strong);
+      box-shadow: 0 12px 0 var(--yellow-pastel), 0 18px 26px rgba(44, 62, 80, 0.1);
+    }
+    .game-card:active {
+      transform: translateY(-3px) scale(0.99);
+    }
+
+    @keyframes cardBounce {
+      0%   { opacity: 0; transform: translateY(28px) scale(0.94); }
+      70%  { opacity: 1; transform: translateY(-6px) scale(1.015); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes popIn {
+      0%   { opacity: 0; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .img-box {
+      position: relative;
+      height: 196px;
+      background-color: var(--sky-pastel);
+      overflow: hidden;
+    }
+    .img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .game-card:hover .img-box img {
+      transform: scale(1.12) rotate(-1.5deg);
+    }
+
+    .tag-cat {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background-color: var(--surface);
+      color: var(--sky-strong);
+      border: 1.5px solid var(--sky-pastel);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 10px;
+      transition: transform 0.25s ease;
+    }
+    .game-card:hover .tag-cat {
+      transform: translateX(4px);
+    }
+
+    .tag-exp {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background-color: var(--yellow-pastel);
+      color: var(--yellow-strong);
+      border: 1.5px solid #f2dc85;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 10px;
+      animation: pulsePastel 2.2s ease-in-out infinite;
+    }
+    @keyframes pulsePastel {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.09); }
+    }
+
+    .spec-chip {
+      background-color: var(--pink-pastel);
+      color: var(--pink-strong);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .price-val {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .price-val small {
+      color: var(--sky-strong);
+      font-weight: 700;
+    }
+
+    .btn-wa-pastel {
+      background-color: var(--wa-green);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 0.45rem 0.92rem;
+      font-weight: 700;
+      font-size: 0.84rem;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease;
+    }
+    .btn-wa-pastel:hover {
+      background-color: #178448;
+      color: #fff;
+      transform: translateY(-2px) scale(1.06);
+    }
+
+    .btn-page-pastel {
+      border-radius: 14px;
+      font-weight: 700;
+      padding: 0.5rem 1.3rem;
+      border: 2px solid var(--border);
+      transition: transform 0.2s ease;
+    }
+    .btn-page-pastel:not(:disabled):hover {
+      transform: translateY(-2px);
+    }
+
+    .empty-box {
+      background-color: var(--surface);
+      border: 2px dashed var(--sky-pastel);
+      border-radius: 22px;
+      padding: 3rem 1.5rem;
+      text-align: center;
+      animation: popIn 0.35s ease both;
+    }
+    .brand-logo-wrap {
+        width: 44px;
+        height: 44px;
+        border-radius: 14px;
+        background-color: var(--pink-pastel);
+        border: 2px solid var(--border);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        flex-shrink: 0;
+        transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .brand-logo-wrap:hover {
+        transform: rotate(-6deg) scale(1.08);
+    }
+    .brand-logo-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        padding: 3px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="top-progress" class="top-progress"></div>
+
+  <nav class="navbar navbar-pastel sticky-top">
+    <div class="container">
+        <a class="navbar-brand fw-extrabold d-flex align-items-center gap-2" href="./index.html" style="font-weight:800;color:var(--ink);">
+        <span id="brand-logo-box" class="brand-logo-wrap">
+            <i class="bi bi-dice-5-fill" style="color:var(--pink-strong);"></i>
+        </span>
+        <span id="brand-name">Juegos de Mesa</span>
+        </a>
+    </div>
+  </nav>
+
+  <header class="header-pastel">
+    <span class="shape shape-pink"></span>
+    <span class="shape shape-yellow"></span>
+    <span class="shape shape-mint"></span>
+    <div class="container position-relative">
+      <div class="pill-pastel mb-2">
+        <i class="bi bi-sparkles"></i> Catálogo en vivo
+      </div>
+      <h1 class="fw-extrabold mb-1" style="font-weight:800;font-size:clamp(1.8rem,4vw,2.6rem);color:var(--ink);">
+        Catálogo de Juegos de Mesa
+      </h1>
+      <p class="mb-0" style="max-width:520px;color:var(--muted);">
+        Filtra por categoría, jugadores o precio y pide directo por WhatsApp.
+      </p>
+    </div>
+  </header>
+
+  <main class="container pb-5">
+    <section class="filter-card mb-4">
+      <div class="row g-2 align-items-center">
+        <div class="col-md-5">
+          <div class="position-relative">
+            <i class="bi bi-search position-absolute top-50 start-0 translate-middle-y ms-3" style="color:var(--muted);"></i>
+            <input id="buscar" type="search" class="form-control ps-5" placeholder="Buscar por nombre..." />
+          </div>
+        </div>
+        <div class="col-md-3">
+          <select id="filtro-categoria" class="form-select">
+            <option value="">Todas las categorías</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <select id="filtro-jugadores" class="form-select">
+            <option value="">Jugadores</option>
+            <option value="2">2 jugadores</option>
+            <option value="4">Hasta 4 jug.</option>
+            <option value="6">6+ jugadores</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <select id="orden" class="form-select">
+            <option value="recientes">Recientes</option>
+            <option value="precio_asc">Menor precio</option>
+            <option value="precio_desc">Mayor precio</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <div id="grid-juegos" class="row g-4"></div>
+
+    <div class="d-flex justify-content-center align-items-center gap-3 mt-5">
+      <button id="btn-prev" class="btn btn-page-pastel" style="background-color:var(--surface);color:var(--ink);" disabled>
+        <i class="bi bi-arrow-left me-1"></i> Anterior
+      </button>
+      <span id="info-pagina" class="fw-bold small" style="color:var(--muted);">Página 1</span>
+      <button id="btn-next" class="btn btn-page-pastel" style="background-color:var(--yellow-pastel);color:var(--yellow-strong);border-color:#f2dc85;" disabled>
+        Siguiente <i class="bi bi-arrow-right ms-1"></i>
+      </button>
+    </div>
+  </main>
+
+  <!-- Modal detalle -->
+  <div class="modal fade" id="modalJuego" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0 rounded-4 overflow-hidden shadow-lg">
+        <div class="row g-0">
+          <div class="col-md-6" style="background-color:var(--sky-pastel);">
+            <img id="m-img" src="" class="w-100 h-100" style="object-fit:cover;min-height:280px;" alt="" />
+          </div>
+          <div class="col-md-6 p-4 d-flex flex-column" style="background-color:var(--surface);">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <span id="m-cat" class="badge rounded-pill px-3 py-2" style="background-color:var(--pink-pastel);color:var(--pink-strong);"></span>
+              <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <h4 id="m-nombre" class="fw-bold mb-2"></h4>
+            <div id="m-specs" class="d-flex flex-wrap gap-2 mb-3"></div>
+            <p id="m-desc" class="small flex-grow-1" style="color:var(--muted);"></p>
+            <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+              <div id="m-precio" class="price-val"></div>
+              <a id="m-wa" href="#" target="_blank" class="btn btn-wa-pastel px-4 py-2">
+                <i class="bi bi-whatsapp me-1"></i> Pedir ahora
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    let pagina = 0;
+    let juegosActuales = [];
+    const modal = new bootstrap.Modal(document.getElementById("modalJuego"));
+    const progressBar = document.getElementById("top-progress");
+
+    async function cargarCategorias() {
+      const { data } = await sb.from("categorias").select("id, nombre").order("nombre");
+      const sel = document.getElementById("filtro-categoria");
+      (data || []).forEach(c => {
+        const opt = document.createElement("option");
+        opt.value = c.id;
+        opt.textContent = c.nombre;
+        sel.appendChild(opt);
+      });
+    }
+
+    function abrirDetalle(idx) {
+      const j = juegosActuales[idx];
+      if (!j) return;
+      document.getElementById("m-img").src = j.imagen_url || "https://placehold.co/600x400/cfe9ff/2c3e50?text=Sin+foto";
+      document.getElementById("m-cat").textContent = j.categorias?.nombre || "General";
+      document.getElementById("m-nombre").textContent = j.nombre;
+      document.getElementById("m-desc").textContent = j.descripcion || "Consulta disponibilidad y detalles por WhatsApp.";
+      document.getElementById("m-precio").innerHTML = `${Number(j.precio).toFixed(2)} <small>Bs</small>`;
+      document.getElementById("m-specs").innerHTML = [
+        j.jugadores_min && j.jugadores_max ? `<span class="spec-chip"><i class="bi bi-people-fill"></i> ${j.jugadores_min}-${j.jugadores_max} jug.</span>` : "",
+        j.duracion_min ? `<span class="spec-chip"><i class="bi bi-clock-fill"></i> ${j.duracion_min} min</span>` : "",
+        j.edad_min ? `<span class="spec-chip"><i class="bi bi-person-badge-fill"></i> +${j.edad_min} años</span>` : ""
+      ].join("");
+      const msg = encodeURIComponent(`Hola, me interesa "${j.nombre}" (${j.precio} Bs).`);
+      document.getElementById("m-wa").href = `https://wa.me/${WHATSAPP_NUMERO}?text=${msg}`;
+      modal.show();
+    }
+
+    async function cargarJuegos() {
+      progressBar.classList.add("active");
+      const texto = document.getElementById("buscar").value.trim();
+      const catId = document.getElementById("filtro-categoria").value;
+      const jug = document.getElementById("filtro-jugadores").value;
+      const orden = document.getElementById("orden").value;
+
+      const desde = pagina * POR_PAGINA;
+      const hasta = desde + POR_PAGINA - 1;
+
+      let query = sb
+        .from("juegos")
+        .select("*, categorias(nombre)", { count: "exact" })
+        .range(desde, hasta);
+
+      if (texto) query = query.ilike("nombre", `%${texto}%`);
+      if (catId) query = query.eq("categoria_id", catId);
+      if (jug === "2") query = query.lte("jugadores_min", 2).gte("jugadores_max", 2);
+      if (jug === "4") query = query.lte("jugadores_max", 4);
+      if (jug === "6") query = query.gte("jugadores_max", 6);
+
+      if (orden === "precio_asc") query = query.order("precio", { ascending: true });
+      else if (orden === "precio_desc") query = query.order("precio", { ascending: false });
+      else query = query.order("creado_en", { ascending: false });
+
+      const { data, count, error } = await query;
+      progressBar.classList.remove("active");
+
+      const grid = document.getElementById("grid-juegos");
+      if (error) {
+        grid.innerHTML = `<div class="col-12"><div class="alert alert-danger rounded-4">Error cargando catálogo: ${error.message}</div></div>`;
+        return;
+      }
+
+      juegosActuales = data || [];
+
+      if (juegosActuales.length === 0) {
+        grid.innerHTML = `
+          <div class="col-12">
+            <div class="empty-box">
+              <i class="bi bi-dice-3 display-4" style="color:var(--sky-strong);"></i>
+              <h5 class="mt-3 fw-bold">No hay juegos que coincidan</h5>
+              <p class="mb-0" style="color:var(--muted);">Cambia los filtros o añade juegos desde tu enlace de administración.</p>
+            </div>
+          </div>`;
+      } else {
+        grid.innerHTML = juegosActuales.map((j, idx) => {
+          const msg = encodeURIComponent(`Hola, me interesa "${j.nombre}" (${j.precio} Bs).`);
+          const waUrl = `https://wa.me/${WHATSAPP_NUMERO}?text=${msg}`;
+          const img = j.imagen_url || "https://placehold.co/600x400/cfe9ff/2c3e50?text=Sin+foto";
+          const delay = Math.min(idx * 0.05, 0.55);
+
+          return `
+            <div class="col-6 col-md-4 col-lg-3">
+              <div class="game-card h-100 d-flex flex-column" style="animation-delay:${delay}s" onclick="abrirDetalle(${idx})">
+                <div class="img-box">
+                  <img src="${img}" alt="${j.nombre}" loading="lazy" />
+                  <span class="tag-cat">${j.categorias?.nombre || "General"}</span>
+                  ${j.es_expansion ? `<span class="tag-exp">Expansión</span>` : ""}
+                </div>
+                <div class="p-3 d-flex flex-column flex-grow-1">
+                  <h6 class="fw-bold mb-2 text-truncate" title="${j.nombre}">${j.nombre}</h6>
+                  <div class="d-flex flex-wrap gap-1 mb-2">
+                    ${j.jugadores_min && j.jugadores_max ? `<span class="spec-chip"><i class="bi bi-people-fill"></i> ${j.jugadores_min}-${j.jugadores_max}</span>` : ""}
+                    ${j.duracion_min ? `<span class="spec-chip"><i class="bi bi-clock-fill"></i> ${j.duracion_min}m</span>` : ""}
+                  </div>
+                  <p class="small flex-grow-1 mb-3" style="color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">
+                    ${j.descripcion || "Juego de mesa disponible en tienda."}
+                  </p>
+                  <div class="d-flex justify-content-between align-items-center mt-auto">
+                    <div class="price-val">${Number(j.precio).toFixed(0)} <small>Bs</small></div>
+                    <a href="${waUrl}" target="_blank" class="btn btn-wa-pastel" onclick="event.stopPropagation()">
+                      <i class="bi bi-whatsapp me-1"></i> Pedir
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      const totalPaginas = Math.max(1, Math.ceil((count || 0) / POR_PAGINA));
+      document.getElementById("info-pagina").textContent = `Página ${pagina + 1} de ${totalPaginas}`;
+      document.getElementById("btn-prev").disabled = pagina === 0;
+      document.getElementById("btn-next").disabled = pagina + 1 >= totalPaginas;
+    }
+
+    ["buscar", "filtro-categoria", "filtro-jugadores", "orden"].forEach(id => {
+      document.getElementById(id).addEventListener("input", () => { pagina = 0; cargarJuegos(); });
+      document.getElementById(id).addEventListener("change", () => { pagina = 0; cargarJuegos(); });
+    });
+    document.getElementById("btn-prev").addEventListener("click", () => { pagina--; cargarJuegos(); });
+    document.getElementById("btn-next").addEventListener("click", () => { pagina++; cargarJuegos(); });
+    
+    function aplicarMarca() {
+        const nombre = typeof TIENDA_NOMBRE !== "undefined" && TIENDA_NOMBRE ? TIENDA_NOMBRE : "Catálogo";
+        document.title = nombre;
+        document.getElementById("brand-name").textContent = nombre;
+
+        if (typeof TIENDA_SUBTITULO !== "undefined" && TIENDA_SUBTITULO) {
+            const sub = document.querySelector(".header-pastel p");
+            if (sub) sub.textContent = TIENDA_SUBTITULO;
+        }
+
+        if (typeof TIENDA_LOGO_URL !== "undefined" && TIENDA_LOGO_URL) {
+            const box = document.getElementById("brand-logo-box");
+            box.style.backgroundColor = "#ffffff";
+            box.innerHTML = `<img src="${TIENDA_LOGO_URL}" alt="Logo ${nombre}" onerror="this.parentElement.style.backgroundColor='var(--pink-pastel)';this.parentElement.innerHTML='<i class=\\'bi bi-dice-5-fill\\' style=\\'color:var(--pink-strong);\\'></i>';" />`;
+        }
+    }
+
+aplicarMarca();
+
+    cargarCategorias().then(cargarJuegos);
+  </script>
+</body>
+</html>

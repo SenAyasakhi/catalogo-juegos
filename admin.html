@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel del Dueño — Catálogo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./config.js"></script>
+
+  <style>
+    :root {
+      --bg-canvas: #f8fbff;
+      --surface: #ffffff;
+      --sky-pastel: #cfe9ff;
+      --sky-strong: #3b8ec9;
+      --pink-pastel: #ffd9e8;
+      --pink-strong: #d95d8e;
+      --yellow-pastel: #fff1b8;
+      --yellow-strong: #c98a00;
+      --mint-pastel: #d9f5e6;
+      --mint-strong: #178448;
+      --ink: #2c3e50;
+      --muted: #6c7d8f;
+      --border: #dfeaf5;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Barra de carga pastel superior */
+    .top-progress {
+      position: fixed;
+      top: 0; left: 0;
+      height: 4px;
+      width: 0%;
+      background-color: var(--pink-strong);
+      z-index: 2000;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .top-progress.active {
+      opacity: 1;
+      animation: progressSweep 1s ease-in-out infinite;
+    }
+    @keyframes progressSweep {
+      0%   { left: -35%; width: 35%; }
+      50%  { left: 30%;  width: 55%; }
+      100% { left: 100%; width: 35%; }
+    }
+
+    /* Navbar pastel */
+    .navbar-pastel {
+      background-color: var(--surface);
+      border-bottom: 3px solid var(--sky-pastel);
+    }
+
+    .brand-logo-wrap {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background-color: var(--pink-pastel);
+      border: 2px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .brand-logo-wrap:hover { transform: rotate(-6deg) scale(1.08); }
+    .brand-logo-wrap img { width: 100%; height: 100%; object-fit: contain; padding: 3px; }
+
+    /* Encabezado sólido con figuras animadas */
+    .header-pastel {
+      position: relative;
+      background-color: var(--pink-pastel);
+      border-bottom: 2px solid var(--border);
+      padding: 2.2rem 0 3.2rem;
+      overflow: hidden;
+    }
+
+    .shape { position: absolute; pointer-events: none; }
+    .shape-sky {
+      width: 115px; height: 115px;
+      border-radius: 50%;
+      background-color: var(--sky-pastel);
+      border: 3px solid var(--surface);
+      top: -26px; right: 7%;
+      animation: bounceSlow 4.2s ease-in-out infinite;
+    }
+    .shape-yellow {
+      width: 72px; height: 72px;
+      border-radius: 20px;
+      background-color: var(--yellow-pastel);
+      border: 3px solid var(--surface);
+      bottom: 12px; right: 22%;
+      animation: spinSlow 9s linear infinite;
+    }
+    .shape-mint {
+      width: 110px; height: 38px;
+      border-radius: 999px;
+      background-color: var(--mint-pastel);
+      border: 3px solid var(--surface);
+      top: 24px; left: 56%;
+      animation: slideSoft 4.8s ease-in-out infinite;
+    }
+
+    @keyframes bounceSlow {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50%      { transform: translateY(15px) scale(1.06); }
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    @keyframes slideSoft {
+      0%, 100% { transform: translateX(0); }
+      50%      { transform: translateX(22px); }
+    }
+
+    .pill-admin {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--surface);
+      color: var(--pink-strong);
+      border: 1.5px solid var(--border);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 5px 13px;
+      border-radius: 999px;
+      animation: popIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    /* Tarjetas pastel con sombra sólida */
+    .pastel-card {
+      background-color: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 22px;
+      padding: 1.5rem;
+      box-shadow: 0 9px 0 var(--sky-pastel);
+      animation: cardBounce 0.5s cubic-bezier(0.22, 1.25, 0.36, 1) both;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .pastel-card.pink-shadow { box-shadow: 0 9px 0 var(--pink-pastel); }
+    .pastel-card.yellow-shadow { box-shadow: 0 9px 0 var(--yellow-pastel); }
+
+    @keyframes cardBounce {
+      0%   { opacity: 0; transform: translateY(24px) scale(0.96); }
+      75%  { opacity: 1; transform: translateY(-4px) scale(1.01); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes popIn {
+      0%   { opacity: 0; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* Inputs pastel */
+    .form-control, .form-select {
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background-color: var(--bg-canvas);
+      padding: 0.6rem 0.9rem;
+      color: var(--ink);
+      transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+    }
+    .form-control:focus, .form-select:focus {
+      background-color: var(--surface);
+      border-color: var(--pink-strong);
+      box-shadow: 0 0 0 4px var(--pink-pastel);
+      transform: translateY(-2px);
+    }
+
+    /* Botones pastel */
+    .btn-pastel-save {
+      background-color: var(--mint-pastel);
+      color: var(--mint-strong);
+      border: 2px solid #a7e3c3;
+      border-radius: 14px;
+      font-weight: 800;
+      padding: 0.6rem 1.4rem;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease;
+    }
+    .btn-pastel-save:hover {
+      background-color: #bfead3;
+      color: var(--mint-strong);
+      transform: translateY(-3px) scale(1.03);
+    }
+
+    .btn-pastel-pink {
+      background-color: var(--pink-pastel);
+      color: var(--pink-strong);
+      border: 2px solid #f5b9d1;
+      border-radius: 14px;
+      font-weight: 800;
+      padding: 0.6rem 1.3rem;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .btn-pastel-pink:hover {
+      background-color: #ffc2da;
+      color: var(--pink-strong);
+      transform: translateY(-2px);
+    }
+
+    .btn-pastel-yellow {
+      background-color: var(--yellow-pastel);
+      color: var(--yellow-strong);
+      border: 2px solid #f2dc85;
+      border-radius: 10px;
+      font-weight: 700;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .btn-pastel-yellow:hover {
+      color: var(--yellow-strong);
+      transform: translateY(-2px) scale(1.05);
+    }
+
+    /* Tabla */
+    .table-pastel th {
+      background-color: var(--sky-pastel);
+      color: var(--ink);
+      font-weight: 800;
+      border: none;
+      padding: 0.85rem 1rem;
+    }
+    .table-pastel td {
+      border-color: var(--border);
+      padding: 0.75rem 1rem;
+      transition: background-color 0.2s ease;
+    }
+    .table-pastel tbody tr:hover td {
+      background-color: #fff6fa;
+    }
+
+    .preview-box {
+      width: 100%;
+      height: 110px;
+      border-radius: 16px;
+      border: 2px dashed var(--border);
+      background-color: var(--bg-canvas);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .preview-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .stat-chip {
+      background-color: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 0.7rem 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      animation: popIn 0.5s ease both;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="top-progress" class="top-progress"></div>
+
+  <nav class="navbar navbar-pastel sticky-top">
+    <div class="container">
+      <div class="d-flex align-items-center gap-2">
+        <span id="brand-logo-box" class="brand-logo-wrap">
+          <i class="bi bi-dice-5-fill" style="color:var(--pink-strong);"></i>
+        </span>
+        <span id="brand-name" class="fw-extrabold" style="font-weight:800;">Juegos de Mesa</span>
+      </div>
+      <button id="btn-logout" class="btn btn-pastel-pink btn-sm d-none">
+        <i class="bi bi-box-arrow-right me-1"></i> Cerrar sesión
+      </button>
+    </div>
+  </nav>
+
+  <header class="header-pastel">
+    <span class="shape shape-sky"></span>
+    <span class="shape shape-yellow"></span>
+    <span class="shape shape-mint"></span>
+    <div class="container position-relative" style="max-width:1020px;">
+      <div class="pill-admin mb-2">
+        <i class="bi bi-shield-check"></i> Acceso privado del vendedor
+      </div>
+      <h1 class="fw-extrabold mb-1" style="font-weight:800;font-size:clamp(1.6rem,3.5vw,2.2rem);">
+        Panel de Administración
+      </h1>
+      <p class="mb-0" style="color:var(--muted);">
+        Añade juegos, actualiza precios, comprime fotos a WebP y gestiona categorías.
+      </p>
+    </div>
+  </header>
+
+  <main class="container pb-5" style="max-width:1020px;margin-top:-1.6rem;position:relative;z-index:10;">
+
+    <!-- Login -->
+    <form id="form-login" class="pastel-card pink-shadow mx-auto" style="max-width:440px;">
+      <h5 class="fw-bold mb-3 d-flex align-items-center gap-2">
+        <i class="bi bi-key-fill" style="color:var(--pink-strong);"></i> Iniciar sesión
+      </h5>
+      <input id="email" type="email" class="form-control mb-2" placeholder="Correo del dueño" required />
+      <input id="password" type="password" class="form-control mb-3" placeholder="Contraseña" required />
+      <button class="btn btn-pastel-save w-100">
+        <i class="bi bi-box-arrow-in-right me-1"></i> Entrar al panel
+      </button>
+      <div id="login-error" class="text-danger small fw-semibold mt-2"></div>
+    </form>
+
+    <!-- Panel Admin -->
+    <div id="panel-admin" class="d-none">
+      <div class="d-flex flex-wrap gap-2 mb-4">
+        <div class="stat-chip">
+          <i class="bi bi-controller fs-5" style="color:var(--sky-strong);"></i>
+          <div>
+            <div class="small" style="color:var(--muted);">Juegos</div>
+            <div id="stat-total" class="fw-extrabold" style="font-weight:800;">0</div>
+          </div>
+        </div>
+        <div class="stat-chip">
+          <i class="bi bi-tags-fill fs-5" style="color:var(--pink-strong);"></i>
+          <div>
+            <div class="small" style="color:var(--muted);">Categorías</div>
+            <div id="stat-cats" class="fw-extrabold" style="font-weight:800;">0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formulario CRUD -->
+      <form id="form-juego" class="pastel-card mb-4">
+        <h5 id="titulo-form" class="fw-bold mb-3">
+          <i class="bi bi-plus-circle-fill me-1" style="color:var(--sky-strong);"></i> Añadir juego
+        </h5>
+        <input type="hidden" id="juego-id" />
+        <input type="hidden" id="imagen-actual" />
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label small fw-bold">Nombre</label>
+            <input id="nombre" class="form-control" placeholder="Ej. Catan" required />
+          </div>
+          <div class="col-md-3">
+            <label class="form-label small fw-bold">Precio (Bs)</label>
+            <input id="precio" type="number" step="0.01" class="form-control" placeholder="280" required />
+          </div>
+          <div class="col-md-3">
+            <label class="form-label small fw-bold">Stock</label>
+            <input id="stock" type="number" class="form-control" value="1" />
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label small fw-bold">Categoría</label>
+            <select id="categoria_id" class="form-select"></select>
+          </div>
+          <div class="col-md-2">
+            <label class="form-label small fw-bold">Jug. mín</label>
+            <input id="jugadores_min" type="number" class="form-control" placeholder="2" />
+          </div>
+          <div class="col-md-2">
+            <label class="form-label small fw-bold">Jug. máx</label>
+            <input id="jugadores_max" type="number" class="form-control" placeholder="4" />
+          </div>
+          <div class="col-md-2">
+            <label class="form-label small fw-bold">Minutos</label>
+            <input id="duracion_min" type="number" class="form-control" placeholder="60" />
+          </div>
+          <div class="col-md-2">
+            <label class="form-label small fw-bold">Edad +</label>
+            <input id="edad_min" type="number" class="form-control" placeholder="10" />
+          </div>
+
+          <div class="col-md-8">
+            <label class="form-label small fw-bold">Foto del juego (se convierte a WebP)</label>
+            <input id="foto" type="file" accept="image/*" class="form-control mb-2" />
+            <div class="form-check">
+              <input id="es_expansion" type="checkbox" class="form-check-input" />
+              <label for="es_expansion" class="form-check-label small fw-semibold">Es expansión</label>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-bold">Vista previa</label>
+            <div id="preview-box" class="preview-box">
+              <span class="small" style="color:var(--muted);">Sin imagen</span>
+            </div>
+          </div>
+
+          <div class="col-12">
+            <label class="form-label small fw-bold">Descripción</label>
+            <textarea id="descripcion" class="form-control" rows="2" placeholder="Detalles, idioma, componentes..."></textarea>
+          </div>
+        </div>
+
+        <div class="mt-3 d-flex flex-wrap gap-2">
+          <button class="btn btn-pastel-save" type="submit">
+            <i class="bi bi-check-lg me-1"></i> Guardar juego
+          </button>
+          <button id="btn-cancelar" class="btn btn-pastel-pink d-none" type="button">
+            Cancelar edición
+          </button>
+        </div>
+        <div id="estado-form" class="small fw-semibold mt-2" style="color:var(--sky-strong);"></div>
+      </form>
+
+      <!-- Categorías rápidas -->
+      <div class="pastel-card yellow-shadow mb-4">
+        <h6 class="fw-bold mb-2">
+          <i class="bi bi-bookmark-plus-fill me-1" style="color:var(--yellow-strong);"></i> Categorías rápidas
+        </h6>
+        <form id="form-categoria" class="d-flex gap-2 mb-3">
+          <input id="nueva-categoria" class="form-control" placeholder="Nueva categoría (ej. Cooperativos)" required />
+          <button class="btn btn-pastel-yellow px-3" type="submit">Añadir</button>
+        </form>
+        <div id="lista-categorias" class="d-flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- Tabla de juegos -->
+      <div class="pastel-card pink-shadow p-0 overflow-hidden">
+        <div class="table-responsive">
+          <table class="table table-pastel align-middle mb-0">
+            <thead>
+              <tr>
+                <th>Foto</th>
+                <th>Nombre</th>
+                <th>Precio</th>
+                <th>Stock</th>
+                <th class="text-end">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-juegos"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const progressBar = document.getElementById("top-progress");
+    let juegosAdmin = [];
+
+    function aplicarMarca() {
+      const nombre = typeof TIENDA_NOMBRE !== "undefined" && TIENDA_NOMBRE ? TIENDA_NOMBRE : "Catálogo";
+      document.title = `Admin — ${nombre}`;
+      document.getElementById("brand-name").textContent = `${nombre} · Admin`;
+
+      if (typeof TIENDA_LOGO_URL !== "undefined" && TIENDA_LOGO_URL) {
+        const box = document.getElementById("brand-logo-box");
+        const img = document.createElement("img");
+        img.src = TIENDA_LOGO_URL;
+        img.alt = `Logo ${nombre}`;
+        img.onload = () => {
+          box.style.backgroundColor = "#ffffff";
+          box.replaceChildren(img);
+        };
+      }
+    }
+
+    async function comprimirAWebp(file, maxAncho = 900, calidad = 0.78) {
+      const bitmap = await createImageBitmap(file);
+      const escala = Math.min(1, maxAncho / bitmap.width);
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(bitmap.width * escala);
+      canvas.height = Math.round(bitmap.height * escala);
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+      return await new Promise(resolve => canvas.toBlob(resolve, "image/webp", calidad));
+    }
+
+    function setPreview(url) {
+      const box = document.getElementById("preview-box");
+      if (!url) {
+        box.innerHTML = `<span class="small" style="color:var(--muted);">Sin imagen</span>`;
+        return;
+      }
+      box.innerHTML = `<img src="${url}" alt="Vista previa" />`;
+    }
+
+    document.getElementById("foto").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return setPreview(document.getElementById("imagen-actual").value);
+      setPreview(URL.createObjectURL(file));
+    });
+
+    async function cargarCategoriasAdmin() {
+      const { data } = await sb.from("categorias").select("id, nombre").order("nombre");
+      const cats = data || [];
+      document.getElementById("stat-cats").textContent = cats.length;
+
+      const sel = document.getElementById("categoria_id");
+      sel.innerHTML = `<option value="">Sin categoría</option>` + cats
+        .map(c => `<option value="${c.id}">${c.nombre}</option>`).join("");
+
+      const lista = document.getElementById("lista-categorias");
+      lista.innerHTML = cats.map(c => `
+        <span class="badge rounded-pill px-3 py-2 d-inline-flex align-items-center gap-2" style="background-color:var(--sky-pastel);color:var(--ink);">
+          ${c.nombre}
+          <button type="button" class="btn-close" style="width:0.55rem;height:0.55rem;" onclick="borrarCategoria(${c.id})" title="Eliminar"></button>
+        </span>
+      `).join("");
+    }
+
+    document.getElementById("form-categoria").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const input = document.getElementById("nueva-categoria");
+      const nombre = input.value.trim();
+      if (!nombre) return;
+      progressBar.classList.add("active");
+      const { error } = await sb.from("categorias").insert({ nombre });
+      progressBar.classList.remove("active");
+      if (error) return alert("No se pudo añadir: " + error.message);
+      input.value = "";
+      cargarCategoriasAdmin();
+    });
+
+    window.borrarCategoria = async (id) => {
+      if (!confirm("¿Eliminar esta categoría?")) return;
+      await sb.from("categorias").delete().eq("id", id);
+      cargarCategoriasAdmin();
+    };
+
+    async function cargarTabla() {
+      progressBar.classList.add("active");
+      const { data } = await sb.from("juegos").select("*").order("creado_en", { ascending: false });
+      progressBar.classList.remove("active");
+
+      juegosAdmin = data || [];
+      document.getElementById("stat-total").textContent = juegosAdmin.length;
+
+      const tbody = document.getElementById("tabla-juegos");
+      tbody.innerHTML = juegosAdmin.map((j, idx) => `
+        <tr>
+          <td><img src="${j.imagen_url || "https://placehold.co/64x44/cfe9ff/2c3e50?text=-"}" width="64" height="44" style="object-fit:cover;border-radius:10px;" /></td>
+          <td class="fw-bold">${j.nombre}</td>
+          <td>${Number(j.precio).toFixed(2)} Bs</td>
+          <td><span class="badge rounded-pill" style="background-color:var(--mint-pastel);color:var(--mint-strong);">${j.stock ?? 0}</span></td>
+          <td class="text-end">
+            <button class="btn btn-sm btn-pastel-yellow me-1" onclick="editarJuego(${idx})">
+              <i class="bi bi-pencil-fill"></i> Editar
+            </button>
+            <button class="btn btn-sm btn-pastel-pink" onclick="borrarJuego(${j.id})">
+              <i class="bi bi-trash-fill"></i>
+            </button>
+          </td>
+        </tr>
+      `).join("") || `<tr><td colspan="5" class="text-center py-4" style="color:var(--muted);">Aún no hay juegos cargados.</td></tr>`;
+    }
+
+    window.editarJuego = (idx) => {
+      const j = juegosAdmin[idx];
+      if (!j) return;
+      document.getElementById("titulo-form").innerHTML = `<i class="bi bi-pencil-square me-1" style="color:var(--pink-strong);"></i> Editando: ${j.nombre}`;
+      document.getElementById("juego-id").value = j.id;
+      document.getElementById("imagen-actual").value = j.imagen_url || "";
+      document.getElementById("nombre").value = j.nombre;
+      document.getElementById("precio").value = j.precio;
+      document.getElementById("stock").value = j.stock ?? 0;
+      document.getElementById("categoria_id").value = j.categoria_id || "";
+      document.getElementById("jugadores_min").value = j.jugadores_min || "";
+      document.getElementById("jugadores_max").value = j.jugadores_max || "";
+      document.getElementById("duracion_min").value = j.duracion_min || "";
+      document.getElementById("edad_min").value = j.edad_min || "";
+      document.getElementById("es_expansion").checked = Boolean(j.es_expansion);
+      document.getElementById("descripcion").value = j.descripcion || "";
+      setPreview(j.imagen_url || "");
+      document.getElementById("btn-cancelar").classList.remove("d-none");
+      window.scrollTo({ top: 140, behavior: "smooth" });
+    };
+
+    window.borrarJuego = async (id) => {
+      if (!confirm("¿Eliminar este juego?")) return;
+      await sb.from("juegos").delete().eq("id", id);
+      cargarTabla();
+    };
+
+    function resetForm() {
+      document.getElementById("form-juego").reset();
+      document.getElementById("juego-id").value = "";
+      document.getElementById("imagen-actual").value = "";
+      document.getElementById("titulo-form").innerHTML = `<i class="bi bi-plus-circle-fill me-1" style="color:var(--sky-strong);"></i> Añadir juego`;
+      setPreview("");
+      document.getElementById("btn-cancelar").classList.add("d-none");
+    }
+
+    document.getElementById("btn-cancelar").addEventListener("click", resetForm);
+
+    document.getElementById("form-juego").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const estado = document.getElementById("estado-form");
+      estado.textContent = "Comprimiendo y guardando...";
+      progressBar.classList.add("active");
+
+      let imagenUrl = document.getElementById("imagen-actual").value || null;
+      const archivo = document.getElementById("foto").files[0];
+
+      if (archivo) {
+        const blobWebp = await comprimirAWebp(archivo);
+        const ruta = `${Date.now()}-${Math.random().toString(36).slice(2)}.webp`;
+        const { error: upErr } = await sb.storage.from(BUCKET_FOTOS).upload(ruta, blobWebp, { contentType: "image/webp" });
+        if (upErr) {
+          progressBar.classList.remove("active");
+          estado.textContent = `Error subiendo foto: ${upErr.message}`;
+          return;
+        }
+        const { data: pub } = sb.storage.from(BUCKET_FOTOS).getPublicUrl(ruta);
+        imagenUrl = pub.publicUrl;
+      }
+
+      const payload = {
+        nombre: document.getElementById("nombre").value.trim(),
+        precio: Number(document.getElementById("precio").value),
+        stock: Number(document.getElementById("stock").value || 0),
+        categoria_id: document.getElementById("categoria_id").value || null,
+        jugadores_min: Number(document.getElementById("jugadores_min").value) || null,
+        jugadores_max: Number(document.getElementById("jugadores_max").value) || null,
+        duracion_min: Number(document.getElementById("duracion_min").value) || null,
+        edad_min: Number(document.getElementById("edad_min").value) || null,
+        es_expansion: document.getElementById("es_expansion").checked,
+        descripcion: document.getElementById("descripcion").value.trim() || null,
+        imagen_url: imagenUrl
+      };
+
+      const id = document.getElementById("juego-id").value;
+      const res = id
+        ? await sb.from("juegos").update(payload).eq("id", id)
+        : await sb.from("juegos").insert(payload);
+
+      progressBar.classList.remove("active");
+      if (res.error) { estado.textContent = `Error: ${res.error.message}`; return; }
+      estado.textContent = "¡Guardado correctamente!";
+      resetForm();
+      cargarTabla();
+    });
+
+    document.getElementById("form-login").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      progressBar.classList.add("active");
+      const { error } = await sb.auth.signInWithPassword({
+        email: document.getElementById("email").value.trim(),
+        password: document.getElementById("password").value
+      });
+      progressBar.classList.remove("active");
+      document.getElementById("login-error").textContent = error ? error.message : "";
+      verificarSesion();
+    });
+
+    document.getElementById("btn-logout").addEventListener("click", async () => {
+      await sb.auth.signOut();
+      verificarSesion();
+    });
+
+    async function verificarSesion() {
+      const { data: { session } } = await sb.auth.getSession();
+      const logueado = Boolean(session);
+      document.getElementById("form-login").classList.toggle("d-none", logueado);
+      document.getElementById("panel-admin").classList.toggle("d-none", !logueado);
+      document.getElementById("btn-logout").classList.toggle("d-none", !logueado);
+      if (logueado) {
+        await cargarCategoriasAdmin();
+        await cargarTabla();
+      }
+    }
+
+    aplicarMarca();
+    verificarSesion();
+  </script>
+</body>
+</html>
