@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Catálogo de Juegos de Mesa</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -13,8 +13,8 @@
 
   <style>
     :root {
-      --bg-canvas: #e6f2ff;        /* Menos blanco: celeste pastel sólido */
-      --surface: #fffdf9;          /* Crema muy suave en vez de blanco puro */
+      --bg-canvas: #e6f2ff;
+      --surface: #fffdf9;
       --sky-pastel: #c2e3ff;
       --sky-strong: #2573b3;
       --pink-pastel: #ffd1e4;
@@ -34,7 +34,7 @@
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: 'Nunito', system-ui, sans-serif;
+      font-family: 'Quicksand', system-ui, sans-serif;
       background-color: var(--bg-canvas);
       color: var(--ink);
       min-height: 100vh;
@@ -44,14 +44,14 @@
     }
 
     h1, h2, h3, h4, h5, h6, .navbar-brand, .price-val, .pill-tag, .btn {
-      font-family: 'Fredoka', 'Nunito', system-ui, sans-serif;
+      font-family: 'Baloo 2', 'Quicksand', system-ui, sans-serif;
     }
 
     /* Barra de carga animada */
     .top-progress {
       position: fixed;
       top: 0; left: 0;
-      height: 5px;
+      height: 4px;
       width: 0%;
       background-color: var(--pink-strong);
       z-index: 2000;
@@ -71,15 +71,15 @@
     /* Navbar */
     .navbar-pastel {
       background-color: var(--yellow-pastel);
-      border-bottom: 3px solid #f0d26e;
+      border-bottom: 2px solid #f0d26e;
     }
 
     .brand-logo-wrap {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
       background-color: var(--pink-pastel);
-      border: 2.5px solid var(--surface);
+      border: 2px solid var(--surface);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -87,66 +87,66 @@
       flex-shrink: 0;
       transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
-    .brand-logo-wrap:hover { transform: rotate(-8deg) scale(1.1); }
-    .brand-logo-wrap img { width: 100%; height: 100%; object-fit: contain; padding: 3px; }
+    .brand-logo-wrap:hover { transform: rotate(-8deg) scale(1.08); }
+    .brand-logo-wrap img { width: 100%; height: 100%; object-fit: contain; padding: 2px; }
 
     .nav-pill-link {
       border-radius: 999px;
-      font-weight: 600;
-      font-size: 0.85rem;
-      padding: 6px 14px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 4px 11px;
       text-decoration: none;
-      border: 2px solid var(--surface);
+      border: 1.5px solid var(--surface);
       transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
-    .nav-pill-link:hover { transform: translateY(-2px) scale(1.05); }
+    .nav-pill-link:hover { transform: translateY(-2px) scale(1.04); }
 
-    /* Hero sólido animado */
+    /* Hero compacto */
     .header-pastel {
       position: relative;
       background-color: var(--sky-pastel);
-      border-bottom: 3px solid #a8d4fa;
-      padding: 2.1rem 0 3rem;
+      border-bottom: 2px solid #a8d4fa;
+      padding: 1.35rem 0 1.85rem;
       overflow: hidden;
     }
 
     .shape { position: absolute; pointer-events: none; }
     .shape-pink {
-      width: 132px; height: 132px;
+      width: 90px; height: 90px;
       border-radius: 50%;
       background-color: var(--pink-pastel);
-      border: 3px solid var(--surface);
-      top: -30px; right: 6%;
+      border: 2px solid var(--surface);
+      top: -22px; right: 5%;
       animation: bouncePlay 3.8s ease-in-out infinite;
     }
     .shape-yellow {
-      width: 78px; height: 78px;
-      border-radius: 22px;
+      width: 52px; height: 52px;
+      border-radius: 15px;
       background-color: var(--yellow-pastel);
-      border: 3px solid var(--surface);
-      bottom: 12px; right: 22%;
+      border: 2px solid var(--surface);
+      bottom: 8px; right: 22%;
       animation: spinPlay 8.5s linear infinite;
     }
     .shape-lilac {
-      width: 64px; height: 64px;
-      border-radius: 18px;
+      width: 44px; height: 44px;
+      border-radius: 12px;
       background-color: var(--lilac-pastel);
-      border: 3px solid var(--surface);
-      top: 22px; left: 48%;
+      border: 2px solid var(--surface);
+      top: 16px; left: 50%;
       animation: wobblePlay 4.4s ease-in-out infinite;
     }
     .shape-mint {
-      width: 115px; height: 38px;
+      width: 82px; height: 26px;
       border-radius: 999px;
       background-color: var(--mint-pastel);
-      border: 3px solid var(--surface);
-      bottom: 22px; left: 68%;
+      border: 2px solid var(--surface);
+      bottom: 14px; left: 68%;
       animation: slidePlay 4.6s ease-in-out infinite;
     }
 
     @keyframes bouncePlay {
       0%, 100% { transform: translateY(0) scale(1); }
-      50%      { transform: translateY(18px) scale(1.08); }
+      50%      { transform: translateY(10px) scale(1.06); }
     }
     @keyframes spinPlay {
       from { transform: rotate(0deg); }
@@ -154,50 +154,52 @@
     }
     @keyframes wobblePlay {
       0%, 100% { transform: rotate(-6deg) scale(1); }
-      50%      { transform: rotate(10deg) scale(1.1); }
+      50%      { transform: rotate(9deg) scale(1.07); }
     }
     @keyframes slidePlay {
       0%, 100% { transform: translateX(0); }
-      50%      { transform: translateX(22px); }
+      50%      { transform: translateX(14px); }
     }
 
     .pill-tag {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-weight: 600;
-      font-size: 0.8rem;
-      padding: 5px 13px;
+      gap: 5px;
+      font-weight: 700;
+      font-size: 0.72rem;
+      padding: 3px 10px;
       border-radius: 999px;
-      border: 2px solid var(--surface);
+      border: 1.5px solid var(--surface);
       animation: popIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
     }
 
-    /* Carrusel Novedades */
+    /* Carrusel Novedades compacto */
     .novedades-box {
       background-color: var(--pink-pastel);
-      border: 3px solid #f4b2cf;
-      border-radius: 26px;
-      padding: 1.25rem;
-      box-shadow: 0 10px 0 #f4b2cf;
+      border: 2px solid #f4b2cf;
+      border-radius: 18px;
+      padding: 0.8rem 0.85rem 1.35rem;
+      box-shadow: 0 5px 0 #f4b2cf;
       animation: popIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
     }
 
     .carousel-slide-card {
       background-color: var(--surface);
-      border: 3px solid var(--card-accent, var(--sky-strong));
-      border-radius: 22px;
+      border: 2.5px solid var(--card-accent, var(--sky-strong));
+      border-radius: 16px;
       overflow: hidden;
-      min-height: 270px;
       transition: border-color 0.35s ease;
     }
 
     .carousel-img-wrap {
-      height: 270px;
+      height: 140px;
       background-color: var(--sky-pastel);
       overflow: hidden;
     }
-    @media (max-width: 767px) { .carousel-img-wrap { height: 205px; } }
+    @media (min-width: 768px) {
+      .novedades-box { padding: 1.15rem 1.2rem 1.6rem; border-radius: 24px; }
+      .carousel-img-wrap { height: 245px; }
+    }
     .carousel-img-wrap img {
       width: 100%;
       height: 100%;
@@ -208,27 +210,31 @@
 
     .carousel-control-prev,
     .carousel-control-next {
-      width: 44px;
-      height: 44px;
+      width: 30px;
+      height: 30px;
       top: 50%;
       transform: translateY(-50%);
       background-color: var(--yellow-pastel);
-      border: 2.5px solid var(--surface);
+      border: 2px solid var(--surface);
       border-radius: 50%;
-      opacity: 0.96;
-      margin: 0 10px;
+      opacity: 0.94;
+      margin: 0 6px;
       color: var(--ink);
       transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+    @media (min-width: 768px) {
+      .carousel-control-prev, .carousel-control-next { width: 42px; height: 42px; margin: 0 10px; }
     }
     .carousel-control-prev:hover,
     .carousel-control-next:hover {
       background-color: var(--mint-pastel);
-      transform: translateY(-50%) scale(1.1);
+      transform: translateY(-50%) scale(1.08);
     }
 
+    .carousel-indicators { bottom: -1.15rem !important; }
     .carousel-indicators [data-bs-target] {
-      width: 10px;
-      height: 10px;
+      width: 7px;
+      height: 7px;
       border-radius: 999px;
       background-color: var(--pink-strong);
     }
@@ -236,20 +242,20 @@
     /* Filtros desplegables */
     .filter-card {
       background-color: var(--surface);
-      border: 3px solid var(--lilac-pastel);
-      border-radius: 22px;
-      padding: 0.95rem;
-      box-shadow: 0 9px 0 var(--lilac-pastel);
+      border: 2px solid var(--lilac-pastel);
+      border-radius: 16px;
+      padding: 0.65rem;
+      box-shadow: 0 5px 0 var(--lilac-pastel);
     }
 
     .btn-toggle-filtros {
       background-color: var(--lilac-pastel);
       color: var(--lilac-strong);
-      border: 2px solid #d2c1fa;
-      border-radius: 14px;
-      font-weight: 600;
-      font-size: 0.86rem;
-      padding: 0.58rem 0.95rem;
+      border: 1.5px solid #d2c1fa;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 0.45rem 0.75rem;
       white-space: nowrap;
       transition: transform 0.2s ease;
     }
@@ -257,10 +263,11 @@
 
     .filter-card .form-control,
     .filter-card .form-select {
-      border-radius: 14px;
-      border: 2px solid var(--border);
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
       background-color: var(--bg-canvas);
-      padding: 0.58rem 0.9rem;
+      padding: 0.44rem 0.75rem;
+      font-size: 0.85rem;
       color: var(--ink);
       font-weight: 600;
       transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
@@ -269,117 +276,112 @@
     .filter-card .form-select:focus {
       background-color: var(--surface);
       border-color: var(--pink-strong);
-      box-shadow: 0 0 0 4px var(--pink-pastel);
-      transform: translateY(-1px);
+      box-shadow: 0 0 0 3px var(--pink-pastel);
     }
 
-    /* Tarjetas con borde dinámico según el color de cada juego */
+    /* Tarjetas con borde dinámico compacto */
     .game-card {
       --card-color: #3b8ec9;
       --card-tint: #cfe9ff;
       background-color: var(--surface);
-      border: 3.5px solid var(--card-color);
-      border-radius: 22px;
+      border: 2.5px solid var(--card-color);
+      border-radius: 16px;
       overflow: hidden;
       cursor: pointer;
       opacity: 0;
-      box-shadow: 0 8px 0 var(--card-tint);
-      animation: cardBounce 0.55s cubic-bezier(0.22, 1.25, 0.36, 1) forwards;
-      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
-                  box-shadow 0.28s ease,
-                  border-color 0.35s ease;
+      box-shadow: 0 4px 0 var(--card-tint);
+      animation: cardBounce 0.5s cubic-bezier(0.22, 1.25, 0.36, 1) forwards;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  box-shadow 0.25s ease,
+                  border-color 0.3s ease;
     }
     .game-card:hover {
-      transform: translateY(-10px) scale(1.025);
-      box-shadow: 0 13px 0 var(--card-tint), 0 18px 26px rgba(36, 52, 71, 0.14);
+      transform: translateY(-6px) scale(1.015);
+      box-shadow: 0 8px 0 var(--card-tint), 0 12px 20px rgba(36, 52, 71, 0.12);
     }
-    .game-card:active { transform: translateY(-3px) scale(0.99); }
+    .game-card:active { transform: translateY(-2px) scale(0.99); }
 
     @keyframes cardBounce {
-      0%   { opacity: 0; transform: translateY(28px) scale(0.94); }
-      70%  { opacity: 1; transform: translateY(-6px) scale(1.015); }
+      0%   { opacity: 0; transform: translateY(20px) scale(0.95); }
+      75%  { opacity: 1; transform: translateY(-3px) scale(1.01); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
     @keyframes popIn {
-      0%   { opacity: 0; transform: scale(0.92); }
+      0%   { opacity: 0; transform: scale(0.94); }
       100% { opacity: 1; transform: scale(1); }
     }
 
     .img-box {
       position: relative;
-      height: 185px;
+      height: 118px;
       background-color: var(--card-tint);
       overflow: hidden;
       transition: background-color 0.35s ease;
     }
-    @media (max-width: 576px) { .img-box { height: 148px; } }
+    @media (min-width: 768px) { .img-box { height: 185px; } }
     .img-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .game-card:hover .img-box img { transform: scale(1.12) rotate(-1.2deg); }
+    .game-card:hover .img-box img { transform: scale(1.1) rotate(-1deg); }
 
     .tag-cat {
       position: absolute;
-      bottom: 8px;
-      left: 8px;
+      bottom: 6px;
+      left: 6px;
       background-color: var(--card-color);
       color: #ffffff;
-      border: 2px solid var(--surface);
-      font-size: 0.68rem;
+      border: 1.5px solid var(--surface);
+      font-size: 0.62rem;
       font-weight: 700;
-      padding: 3px 10px;
+      padding: 2px 7px;
       border-radius: 999px;
-      transition: background-color 0.35s ease;
     }
 
     .tag-exp {
       position: absolute;
-      top: 8px;
-      right: 8px;
+      top: 6px;
+      right: 6px;
       background-color: var(--yellow-pastel);
       color: var(--yellow-strong);
-      border: 2px solid var(--surface);
-      font-size: 0.66rem;
+      border: 1.5px solid var(--surface);
+      font-size: 0.6rem;
       font-weight: 700;
-      padding: 3px 9px;
+      padding: 2px 7px;
       border-radius: 999px;
       animation: pulsePill 2.1s ease-in-out infinite;
     }
     @keyframes pulsePill {
       0%, 100% { transform: scale(1); }
-      50%      { transform: scale(1.09); }
+      50%      { transform: scale(1.07); }
     }
 
     .spec-chip {
       background-color: var(--card-tint, var(--pink-pastel));
       color: var(--ink);
-      font-size: 0.72rem;
+      font-size: 0.65rem;
       font-weight: 700;
-      padding: 3px 9px;
+      padding: 2px 7px;
       border-radius: 999px;
-      transition: background-color 0.35s ease;
     }
 
     .price-val {
-      font-size: 1.25rem;
+      font-size: 1.02rem;
       font-weight: 700;
+      line-height: 1.1;
       color: var(--card-color, var(--sky-strong));
-      transition: color 0.35s ease;
     }
-    .price-val small {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--ink);
-    }
+    @media (min-width: 768px) { .price-val { font-size: 1.25rem; } }
+    .price-val small { font-size: 0.78rem; font-weight: 600; color: var(--ink); }
 
     .btn-page-pastel {
-      border-radius: 14px;
-      font-weight: 600;
-      padding: 0.5rem 1.25rem;
-      border: 2.5px solid var(--surface);
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.42rem 1rem;
+      border: 2px solid var(--surface);
       transition: transform 0.2s ease;
     }
     .btn-page-pastel:not(:disabled):hover { transform: translateY(-2px); }
@@ -387,41 +389,41 @@
     /* Contacto y redes */
     .contact-card {
       background-color: var(--mint-pastel);
-      border: 3px solid #9fdcb9;
-      border-radius: 26px;
-      padding: 2rem 1.5rem;
-      box-shadow: 0 10px 0 #9fdcb9;
+      border: 2px solid #9fdcb9;
+      border-radius: 20px;
+      padding: 1.35rem 1rem;
+      box-shadow: 0 6px 0 #9fdcb9;
     }
 
     .social-pill {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
-      border-radius: 14px;
-      padding: 0.7rem 1.25rem;
-      font-weight: 600;
-      font-size: 0.92rem;
+      gap: 7px;
+      border-radius: 12px;
+      padding: 0.52rem 1rem;
+      font-weight: 700;
+      font-size: 0.84rem;
       text-decoration: none;
-      border: 2.5px solid var(--surface);
+      border: 2px solid var(--surface);
       transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
-    .social-pill:hover { transform: translateY(-3px) scale(1.05); }
+    .social-pill:hover { transform: translateY(-2px) scale(1.04); }
     .social-tiktok { background-color: var(--pink-pastel); color: var(--pink-strong); }
     .social-ig     { background-color: var(--yellow-pastel); color: var(--yellow-strong); }
     .social-fb     { background-color: var(--sky-pastel); color: var(--sky-strong); }
 
     .footer-pastel {
       background-color: var(--yellow-pastel);
-      border-top: 3px solid #f0d26e;
+      border-top: 2px solid #f0d26e;
       color: var(--ink);
       margin-top: auto;
     }
 
     .empty-box {
       background-color: var(--surface);
-      border: 3px dashed var(--pink-pastel);
-      border-radius: 22px;
-      padding: 3rem 1.5rem;
+      border: 2px dashed var(--pink-pastel);
+      border-radius: 18px;
+      padding: 2rem 1rem;
       text-align: center;
       animation: popIn 0.35s ease both;
     }
@@ -432,15 +434,15 @@
   <div id="top-progress" class="top-progress"></div>
 
   <!-- Navbar -->
-  <nav class="navbar navbar-pastel sticky-top">
+  <nav class="navbar navbar-pastel sticky-top py-2">
     <div class="container">
-      <a class="navbar-brand fw-bold d-flex align-items-center gap-2 mb-0" href="./index.html" style="color:var(--ink);">
+      <a class="navbar-brand fw-bold d-flex align-items-center gap-2 mb-0 fs-6" href="./index.html" style="color:var(--ink);">
         <span id="brand-logo-box" class="brand-logo-wrap">
           <i class="bi bi-dice-5-fill" style="color:var(--pink-strong);"></i>
         </span>
         <span id="brand-name">Juegos de Mesa</span>
       </a>
-      <div class="d-flex gap-2">
+      <div class="d-flex gap-1 gap-sm-2">
         <a href="#novedades" class="nav-pill-link" style="background-color:var(--pink-pastel);color:var(--pink-strong);">
           <i class="bi bi-stars"></i> Novedades
         </a>
@@ -458,50 +460,50 @@
     <span class="shape shape-lilac"></span>
     <span class="shape shape-mint"></span>
     <div class="container position-relative">
-      <div class="pill-tag mb-2" style="background-color:var(--yellow-pastel);color:var(--yellow-strong);">
-        <i class="bi bi-collection-play-fill"></i> Catálogo interactivo
+      <div class="pill-tag mb-1" style="background-color:var(--yellow-pastel);color:var(--yellow-strong);">
+        <i class="bi bi-collection-play-fill"></i> Catálogo
       </div>
-      <h1 id="hero-title" class="fw-bold mb-1" style="font-size:clamp(1.8rem,4.2vw,2.7rem);color:var(--ink);">
+      <h1 id="hero-title" class="fw-bold mb-0" style="font-size:clamp(1.45rem,4vw,2.5rem);color:var(--ink);line-height:1.15;">
         Catálogo de Juegos de Mesa
       </h1>
-      <p id="hero-subtitle" class="mb-0 fw-semibold" style="max-width:540px;color:var(--muted);">
+      <p id="hero-subtitle" class="mb-0 mt-1 small fw-semibold" style="max-width:540px;color:var(--muted);">
         Explora nuestras novedades, categorías, jugadores y precios de referencia.
       </p>
     </div>
   </header>
 
-  <main class="container py-4 pb-5">
+  <main class="container py-3 pb-4">
 
     <!-- Carrusel Novedades -->
-    <section id="novedades" class="novedades-box mb-4">
-      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <section id="novedades" class="novedades-box mb-3">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-1 mb-2">
         <div class="d-flex align-items-center gap-2">
           <span class="pill-tag" style="background-color:var(--surface);color:var(--pink-strong);">
             <i class="bi bi-megaphone-fill"></i> Novedades
           </span>
-          <h2 class="h5 fw-bold mb-0">Recién llegados a la vitrina</h2>
+          <h2 class="h6 fw-bold mb-0">Recién llegados</h2>
         </div>
-        <span class="small fw-bold" style="color:var(--pink-strong);">Desliza o toca para ver detalles</span>
+        <span class="fw-bold" style="font-size:0.72rem;color:var(--pink-strong);">Toca para ver ficha</span>
       </div>
 
       <div id="carouselNovedades" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4200">
-        <div id="carousel-indicators" class="carousel-indicators mb-1"></div>
+        <div id="carousel-indicators" class="carousel-indicators"></div>
         <div id="carousel-inner" class="carousel-inner"></div>
         <button class="carousel-control-prev" type="button" data-bs-target="#carouselNovedades" data-bs-slide="prev" aria-label="Anterior">
-          <i class="bi bi-chevron-left fs-5"></i>
+          <i class="bi bi-chevron-left small"></i>
         </button>
         <button class="carousel-control-next" type="button" data-bs-target="#carouselNovedades" data-bs-slide="next" aria-label="Siguiente">
-          <i class="bi bi-chevron-right fs-5"></i>
+          <i class="bi bi-chevron-right small"></i>
         </button>
       </div>
     </section>
 
     <!-- Filtros desplegables en celular -->
-    <section class="filter-card mb-4">
+    <section class="filter-card mb-3">
       <div class="d-flex gap-2 align-items-center">
         <div class="position-relative flex-grow-1">
-          <i class="bi bi-search position-absolute top-50 start-0 translate-middle-y ms-3" style="color:var(--muted);"></i>
-          <input id="buscar" type="search" class="form-control ps-5" placeholder="Buscar juego por nombre..." />
+          <i class="bi bi-search position-absolute top-50 start-0 translate-middle-y ms-3 small" style="color:var(--muted);"></i>
+          <input id="buscar" type="search" class="form-control ps-5" placeholder="Buscar juego..." />
         </div>
         <button class="btn btn-toggle-filtros d-md-none" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFiltros" aria-expanded="false" aria-controls="collapseFiltros">
           <i class="bi bi-sliders2 me-1"></i> Filtros
@@ -517,7 +519,7 @@
           </div>
           <div class="col-6 col-md-4">
             <select id="filtro-jugadores" class="form-select">
-              <option value="">Jugadores (todos)</option>
+              <option value="">Jugadores</option>
               <option value="2">2 jugadores</option>
               <option value="4">Hasta 4 jug.</option>
               <option value="6">6+ jugadores</option>
@@ -525,7 +527,7 @@
           </div>
           <div class="col-6 col-md-4">
             <select id="orden" class="form-select">
-              <option value="recientes">Más recientes</option>
+              <option value="recientes">Recientes</option>
               <option value="precio_asc">Menor precio</option>
               <option value="precio_desc">Mayor precio</option>
             </select>
@@ -535,39 +537,39 @@
     </section>
 
     <!-- Grid de Juegos -->
-    <div id="grid-juegos" class="row g-3 g-md-4"></div>
+    <div id="grid-juegos" class="row g-2 g-md-4"></div>
 
     <!-- Paginación -->
-    <div class="d-flex justify-content-center align-items-center gap-3 mt-5">
+    <div class="d-flex justify-content-center align-items-center gap-2 mt-4">
       <button id="btn-prev" class="btn btn-page-pastel" style="background-color:var(--surface);color:var(--ink);" disabled>
-        <i class="bi bi-arrow-left me-1"></i> Anterior
+        <i class="bi bi-arrow-left"></i> Ant.
       </button>
-      <span id="info-pagina" class="fw-bold small" style="color:var(--muted);">Página 1</span>
+      <span id="info-pagina" class="fw-bold small" style="color:var(--muted);">1 / 1</span>
       <button id="btn-next" class="btn btn-page-pastel" style="background-color:var(--pink-pastel);color:var(--pink-strong);" disabled>
-        Siguiente <i class="bi bi-arrow-right ms-1"></i>
+        Sig. <i class="bi bi-arrow-right"></i>
       </button>
     </div>
 
     <!-- Redes y Contacto -->
-    <section id="contacto" class="mt-5 pt-2">
+    <section id="contacto" class="mt-4 pt-1">
       <div class="contact-card text-center">
-        <span class="pill-tag mb-2" style="background-color:var(--surface);color:var(--mint-strong);">
+        <span class="pill-tag mb-1" style="background-color:var(--surface);color:var(--mint-strong);">
           <i class="bi bi-stars"></i> Comunidad
         </span>
-        <h3 class="fw-bold mb-1">Redes y Contacto</h3>
-        <p class="small fw-semibold mb-4" style="color:#2b5c42;">
+        <h3 class="h5 fw-bold mb-1">Redes y Contacto</h3>
+        <p class="small fw-semibold mb-3" style="color:#2b5c42;">
           Síguenos para ver unboxings, partidas y nuevas llegadas.
         </p>
 
-        <div id="redes-wrap" class="d-flex flex-wrap justify-content-center gap-2 gap-md-3 mb-3"></div>
-        <div id="info-extra-contacto" class="d-flex flex-wrap justify-content-center gap-3 small fw-semibold pt-2" style="color:#2b5c42;"></div>
+        <div id="redes-wrap" class="d-flex flex-wrap justify-content-center gap-2 mb-2"></div>
+        <div id="info-extra-contacto" class="d-flex flex-wrap justify-content-center gap-3 small fw-semibold pt-1" style="color:#2b5c42;"></div>
       </div>
     </section>
   </main>
 
   <!-- Footer -->
-  <footer class="footer-pastel py-3">
-    <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small fw-semibold">
+  <footer class="footer-pastel py-2">
+    <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-1 small fw-semibold">
       <div><strong id="footer-brand">Juegos de Mesa</strong> · Catálogo digital</div>
       <div id="footer-year"></div>
     </div>
@@ -576,22 +578,22 @@
   <!-- Modal Detalle -->
   <div class="modal fade" id="modalJuego" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div id="modal-content-card" class="modal-content rounded-4 overflow-hidden shadow-lg" style="border:4px solid var(--sky-strong);">
+      <div id="modal-content-card" class="modal-content rounded-4 overflow-hidden shadow-lg" style="border:3px solid var(--sky-strong);">
         <div class="row g-0">
           <div class="col-md-6" style="background-color:var(--sky-pastel);">
-            <img id="m-img" src="" class="w-100 h-100" style="object-fit:cover;min-height:260px;" alt="" />
+            <img id="m-img" src="" class="w-100 h-100" style="object-fit:cover;max-height:240px;" alt="" />
           </div>
-          <div class="col-md-6 p-4 d-flex flex-column" style="background-color:var(--surface);">
+          <div class="col-md-6 p-3 p-md-4 d-flex flex-column" style="background-color:var(--surface);">
             <div class="d-flex justify-content-between align-items-start mb-2">
-              <span id="m-cat" class="badge rounded-pill px-3 py-2" style="background-color:var(--pink-pastel);color:var(--pink-strong);"></span>
+              <span id="m-cat" class="badge rounded-pill px-3 py-1" style="background-color:var(--pink-pastel);color:var(--pink-strong);"></span>
               <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <h4 id="m-nombre" class="fw-bold mb-2"></h4>
-            <div id="m-specs" class="d-flex flex-wrap gap-2 mb-3"></div>
+            <div id="m-specs" class="d-flex flex-wrap gap-1 mb-2"></div>
             <p id="m-desc" class="small fw-semibold flex-grow-1" style="color:var(--muted);"></p>
-            <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+            <div class="d-flex justify-content-between align-items-center pt-2 border-top">
               <div id="m-precio" class="price-val"></div>
-              <span id="m-stock" class="badge rounded-pill px-3 py-2" style="background-color:var(--mint-pastel);color:var(--mint-strong);"></span>
+              <span id="m-stock" class="badge rounded-pill px-3 py-1" style="background-color:var(--mint-pastel);color:var(--mint-strong);"></span>
             </div>
           </div>
         </div>
@@ -618,7 +620,6 @@
 
     function extraerColorDominante(imgEl, targetEl, idxFallback) {
       const aplicar = (r, g, b) => {
-        // Suavizar para mantener armonía con el estilo del catálogo
         const br = Math.max(40, Math.min(205, Math.round(r * 0.88)));
         const bg = Math.max(40, Math.min(205, Math.round(g * 0.88)));
         const bb = Math.max(40, Math.min(205, Math.round(b * 0.88)));
@@ -653,7 +654,6 @@
           const min = Math.min(r, g, b);
           const sat = max - min;
           const lum = (r + g + b) / 3;
-          // Ignorar píxeles casi blancos o casi negros para capturar el color real de la caja
           if (lum > 238 || lum < 22) continue;
           const peso = 1 + sat / 35;
           rSum += r * peso;
@@ -661,11 +661,8 @@
           bSum += b * peso;
           pesoTotal += peso;
         }
-        if (pesoTotal > 0) {
-          aplicar(rSum / pesoTotal, gSum / pesoTotal, bSum / pesoTotal);
-        } else {
-          aplicarRespaldo();
-        }
+        if (pesoTotal > 0) aplicar(rSum / pesoTotal, gSum / pesoTotal, bSum / pesoTotal);
+        else aplicarRespaldo();
       } catch (e) {
         aplicarRespaldo();
       }
@@ -677,7 +674,7 @@
       document.getElementById("brand-name").textContent = nombre;
       document.getElementById("hero-title").textContent = nombre;
       document.getElementById("footer-brand").textContent = nombre;
-      document.getElementById("footer-year").textContent = `© ${new Date().getFullYear()} · Catálogo de referencia`;
+      document.getElementById("footer-year").textContent = `© ${new Date().getFullYear()}`;
 
       if (typeof TIENDA_SUBTITULO !== "undefined" && TIENDA_SUBTITULO) {
         document.getElementById("hero-subtitle").textContent = TIENDA_SUBTITULO;
@@ -696,13 +693,13 @@
 
       const redes = [];
       if (typeof TIENDA_TIKTOK !== "undefined" && TIENDA_TIKTOK) {
-        redes.push(`<a class="social-pill social-tiktok" href="${TIENDA_TIKTOK}" target="_blank" rel="noopener"><i class="bi bi-tiktok fs-5"></i> TikTok</a>`);
+        redes.push(`<a class="social-pill social-tiktok" href="${TIENDA_TIKTOK}" target="_blank" rel="noopener"><i class="bi bi-tiktok"></i> TikTok</a>`);
       }
       if (typeof TIENDA_INSTAGRAM !== "undefined" && TIENDA_INSTAGRAM) {
-        redes.push(`<a class="social-pill social-ig" href="${TIENDA_INSTAGRAM}" target="_blank" rel="noopener"><i class="bi bi-instagram fs-5"></i> Instagram</a>`);
+        redes.push(`<a class="social-pill social-ig" href="${TIENDA_INSTAGRAM}" target="_blank" rel="noopener"><i class="bi bi-instagram"></i> Instagram</a>`);
       }
       if (typeof TIENDA_FACEBOOK !== "undefined" && TIENDA_FACEBOOK) {
-        redes.push(`<a class="social-pill social-fb" href="${TIENDA_FACEBOOK}" target="_blank" rel="noopener"><i class="bi bi-facebook fs-5"></i> Facebook</a>`);
+        redes.push(`<a class="social-pill social-fb" href="${TIENDA_FACEBOOK}" target="_blank" rel="noopener"><i class="bi bi-facebook"></i> Facebook</a>`);
       }
       document.getElementById("redes-wrap").innerHTML = redes.join("") || `<span class="small fw-semibold" style="color:#2b5c42;">Redes sociales próximamente.</span>`;
 
@@ -734,10 +731,9 @@
         ind.innerHTML = "";
         inner.innerHTML = `
           <div class="carousel-item active">
-            <div class="carousel-slide-card p-4 text-center d-flex flex-column justify-content-center align-items-center">
-              <i class="bi bi-stars fs-1 mb-2" style="color:var(--yellow-strong);"></i>
-              <h5 class="fw-bold mb-1">Novedades en camino</h5>
-              <p class="small mb-0" style="color:var(--muted);">Los juegos recién agregados aparecerán aquí automáticamente.</p>
+            <div class="carousel-slide-card p-3 text-center">
+              <h6 class="fw-bold mb-1">Novedades en camino</h6>
+              <p class="small mb-0" style="color:var(--muted);">Los juegos nuevos aparecerán aquí.</p>
             </div>
           </div>`;
         return;
@@ -751,29 +747,25 @@
         const img = j.imagen_url || "https://placehold.co/900x500/cfe9ff/2c3e50?text=Novedad";
         const p = PALETA_RESPALDO[i % PALETA_RESPALDO.length];
         const specs = [
-          j.jugadores_min && j.jugadores_max ? `<span class="spec-chip"><i class="bi bi-people-fill"></i> ${j.jugadores_min}-${j.jugadores_max} jug.</span>` : "",
-          j.duracion_min ? `<span class="spec-chip"><i class="bi bi-clock-fill"></i> ${j.duracion_min} min</span>` : "",
-          j.edad_min ? `<span class="spec-chip"><i class="bi bi-person-badge-fill"></i> +${j.edad_min} años</span>` : ""
+          j.jugadores_min && j.jugadores_max ? `<span class="spec-chip"><i class="bi bi-people-fill"></i> ${j.jugadores_min}-${j.jugadores_max}</span>` : "",
+          j.duracion_min ? `<span class="spec-chip"><i class="bi bi-clock-fill"></i> ${j.duracion_min}m</span>` : "",
+          j.edad_min ? `<span class="spec-chip"><i class="bi bi-person-badge-fill"></i> +${j.edad_min}</span>` : ""
         ].join("");
 
         return `
           <div class="carousel-item ${i === 0 ? "active" : ""}">
             <div class="carousel-slide-card row g-0 align-items-center" style="--card-color:${p.border};--card-tint:${p.tint};--card-accent:${p.border};cursor:pointer;" onclick="abrirDetalleObjeto(novedadesLista[${i}], this)">
-              <div class="col-md-6 carousel-img-wrap">
+              <div class="col-md-5 carousel-img-wrap">
                 <img src="${img}" crossorigin="anonymous" class="novedad-img" alt="${j.nombre}" />
               </div>
-              <div class="col-md-6 p-4">
-                <div class="d-flex flex-wrap gap-2 mb-2">
-                  <span class="badge rounded-pill px-3 py-2" style="background-color:var(--yellow-pastel);color:var(--yellow-strong);">
-                    <i class="bi bi-lightning-charge-fill"></i> Nuevo
-                  </span>
-                  <span class="badge rounded-pill px-3 py-2" style="background-color:var(--card-color);color:#fff;">
-                    ${j.categorias?.nombre || "General"}
-                  </span>
+              <div class="col-md-7 p-2 p-md-4">
+                <div class="d-flex flex-wrap gap-1 mb-1">
+                  <span class="badge rounded-pill px-2 py-1" style="font-size:0.68rem;background-color:var(--yellow-pastel);color:var(--yellow-strong);">Nuevo</span>
+                  <span class="badge rounded-pill px-2 py-1" style="font-size:0.68rem;background-color:var(--card-color);color:#fff;">${j.categorias?.nombre || "General"}</span>
                 </div>
-                <h3 class="fw-bold mb-2">${j.nombre}</h3>
-                <div class="d-flex flex-wrap gap-2 mb-2">${specs}</div>
-                <p class="small fw-semibold mb-3" style="color:var(--muted);">${j.descripcion || "Disponible en el catálogo de la tienda."}</p>
+                <h3 class="h5 fw-bold mb-1 text-truncate">${j.nombre}</h3>
+                <div class="d-flex flex-wrap gap-1 mb-1">${specs}</div>
+                <p class="small fw-semibold mb-2 text-truncate" style="color:var(--muted);">${j.descripcion || "Disponible en catálogo."}</p>
                 <div class="price-val">${Number(j.precio).toFixed(0)} <small>Bs</small></div>
               </div>
             </div>
@@ -875,15 +867,15 @@
         grid.innerHTML = `
           <div class="col-12">
             <div class="empty-box">
-              <i class="bi bi-dice-3 display-4" style="color:var(--sky-strong);"></i>
-              <h5 class="mt-3 fw-bold">No hay juegos que coincidan</h5>
-              <p class="mb-0 fw-semibold" style="color:var(--muted);">Prueba cambiando la búsqueda o los filtros.</p>
+              <i class="bi bi-dice-3 fs-2" style="color:var(--sky-strong);"></i>
+              <h6 class="mt-2 fw-bold">No hay juegos que coincidan</h6>
+              <p class="small mb-0 fw-semibold" style="color:var(--muted);">Prueba cambiando la búsqueda o los filtros.</p>
             </div>
           </div>`;
       } else {
         grid.innerHTML = juegosActuales.map((j, idx) => {
           const img = j.imagen_url || "https://placehold.co/600x400/cfe9ff/2c3e50?text=Sin+foto";
-          const delay = Math.min(idx * 0.05, 0.55);
+          const delay = Math.min(idx * 0.04, 0.45);
           const p = PALETA_RESPALDO[idx % PALETA_RESPALDO.length];
 
           return `
@@ -892,21 +884,18 @@
                 <div class="img-box">
                   <img src="${img}" crossorigin="anonymous" class="game-thumb" alt="${j.nombre}" loading="lazy" />
                   <span class="tag-cat">${j.categorias?.nombre || "General"}</span>
-                  ${j.es_expansion ? `<span class="tag-exp">Expansión</span>` : ""}
+                  ${j.es_expansion ? `<span class="tag-exp">Exp.</span>` : ""}
                 </div>
-                <div class="p-2 p-sm-3 d-flex flex-column flex-grow-1">
-                  <h6 class="fw-bold mb-1 text-truncate" title="${j.nombre}">${j.nombre}</h6>
+                <div class="p-2 p-md-3 d-flex flex-column flex-grow-1">
+                  <h6 class="fw-bold mb-1 text-truncate small" title="${j.nombre}">${j.nombre}</h6>
                   <div class="d-flex flex-wrap gap-1 mb-2">
                     ${j.jugadores_min && j.jugadores_max ? `<span class="spec-chip"><i class="bi bi-people-fill"></i> ${j.jugadores_min}-${j.jugadores_max}</span>` : ""}
                     ${j.duracion_min ? `<span class="spec-chip"><i class="bi bi-clock-fill"></i> ${j.duracion_min}m</span>` : ""}
                   </div>
-                  <p class="small fw-semibold flex-grow-1 mb-2 d-none d-sm-block" style="color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">
-                    ${j.descripcion || "Juego de mesa en catálogo."}
-                  </p>
                   <div class="d-flex justify-content-between align-items-center mt-auto">
                     <div class="price-val">${Number(j.precio).toFixed(0)} <small>Bs</small></div>
-                    <span class="badge rounded-pill" style="background-color:var(--card-tint);color:var(--ink);">
-                      ${(j.stock ?? 0) > 0 ? "Disponible" : "Agotado"}
+                    <span class="badge rounded-pill" style="font-size:0.62rem;background-color:var(--card-tint);color:var(--ink);">
+                      ${(j.stock ?? 0) > 0 ? "Stock" : "Agotado"}
                     </span>
                   </div>
                 </div>
@@ -919,7 +908,7 @@
       }
 
       const totalPaginas = Math.max(1, Math.ceil((count || 0) / POR_PAGINA));
-      document.getElementById("info-pagina").textContent = `Página ${pagina + 1} de ${totalPaginas}`;
+      document.getElementById("info-pagina").textContent = `${pagina + 1} / ${totalPaginas}`;
       document.getElementById("btn-prev").disabled = pagina === 0;
       document.getElementById("btn-next").disabled = pagina + 1 >= totalPaginas;
     }
