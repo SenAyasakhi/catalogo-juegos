@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Catálogo de Juegos de Mesa</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -13,28 +13,28 @@
 
   <style>
     :root {
-      --bg-canvas: #f8fbff;
-      --surface: #ffffff;
-      --sky-pastel: #cfe9ff;
-      --sky-strong: #2b7ec2;
-      --pink-pastel: #ffd9e8;
-      --pink-strong: #d64f85;
-      --yellow-pastel: #fff1b8;
-      --yellow-strong: #b87b00;
-      --mint-pastel: #d9f5e6;
-      --mint-strong: #177d46;
-      --lilac-pastel: #e7dcff;
-      --lilac-strong: #6e47c9;
-      --ink: #2c3e50;
-      --muted: #677a8d;
-      --border: #dfeaf5;
+      --bg-canvas: #e6f2ff;        /* Menos blanco: celeste pastel sólido */
+      --surface: #fffdf9;          /* Crema muy suave en vez de blanco puro */
+      --sky-pastel: #c2e3ff;
+      --sky-strong: #2573b3;
+      --pink-pastel: #ffd1e4;
+      --pink-strong: #d1457d;
+      --yellow-pastel: #ffeda6;
+      --yellow-strong: #a86f00;
+      --mint-pastel: #cbf2dd;
+      --mint-strong: #157542;
+      --lilac-pastel: #e1d4ff;
+      --lilac-strong: #623cc0;
+      --ink: #243447;
+      --muted: #586c80;
+      --border: #cfe0f2;
     }
 
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-family: 'Nunito', system-ui, sans-serif;
       background-color: var(--bg-canvas);
       color: var(--ink);
       min-height: 100vh;
@@ -43,11 +43,15 @@
       flex-direction: column;
     }
 
+    h1, h2, h3, h4, h5, h6, .navbar-brand, .price-val, .pill-tag, .btn {
+      font-family: 'Fredoka', 'Nunito', system-ui, sans-serif;
+    }
+
     /* Barra de carga animada */
     .top-progress {
       position: fixed;
       top: 0; left: 0;
-      height: 4px;
+      height: 5px;
       width: 0%;
       background-color: var(--pink-strong);
       z-index: 2000;
@@ -64,10 +68,10 @@
       100% { left: 100%; width: 35%; }
     }
 
-    /* Navbar pastel */
+    /* Navbar */
     .navbar-pastel {
-      background-color: var(--surface);
-      border-bottom: 3px solid var(--sky-pastel);
+      background-color: var(--yellow-pastel);
+      border-bottom: 3px solid #f0d26e;
     }
 
     .brand-logo-wrap {
@@ -75,7 +79,7 @@
       height: 44px;
       border-radius: 14px;
       background-color: var(--pink-pastel);
-      border: 2px solid var(--border);
+      border: 2.5px solid var(--surface);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -88,21 +92,21 @@
 
     .nav-pill-link {
       border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.82rem;
+      font-weight: 600;
+      font-size: 0.85rem;
       padding: 6px 14px;
       text-decoration: none;
-      border: 1.5px solid var(--border);
+      border: 2px solid var(--surface);
       transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
-    .nav-pill-link:hover { transform: translateY(-2px) scale(1.04); }
+    .nav-pill-link:hover { transform: translateY(-2px) scale(1.05); }
 
     /* Hero sólido animado */
     .header-pastel {
       position: relative;
       background-color: var(--sky-pastel);
-      border-bottom: 2px solid var(--border);
-      padding: 2.2rem 0 3.2rem;
+      border-bottom: 3px solid #a8d4fa;
+      padding: 2.1rem 0 3rem;
       overflow: hidden;
     }
 
@@ -161,30 +165,31 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-weight: 800;
-      font-size: 0.78rem;
+      font-weight: 600;
+      font-size: 0.8rem;
       padding: 5px 13px;
       border-radius: 999px;
-      border: 1.5px solid var(--border);
+      border: 2px solid var(--surface);
       animation: popIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
     }
 
     /* Carrusel Novedades */
     .novedades-box {
-      background-color: var(--surface);
-      border: 2px solid var(--border);
-      border-radius: 24px;
+      background-color: var(--pink-pastel);
+      border: 3px solid #f4b2cf;
+      border-radius: 26px;
       padding: 1.25rem;
-      box-shadow: 0 10px 0 var(--yellow-pastel);
+      box-shadow: 0 10px 0 #f4b2cf;
       animation: popIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
     }
 
     .carousel-slide-card {
-      background-color: var(--bg-canvas);
-      border: 2px solid var(--border);
-      border-radius: 20px;
+      background-color: var(--surface);
+      border: 3px solid var(--card-accent, var(--sky-strong));
+      border-radius: 22px;
       overflow: hidden;
       min-height: 270px;
+      transition: border-color 0.35s ease;
     }
 
     .carousel-img-wrap {
@@ -192,9 +197,7 @@
       background-color: var(--sky-pastel);
       overflow: hidden;
     }
-    @media (max-width: 767px) {
-      .carousel-img-wrap { height: 205px; }
-    }
+    @media (max-width: 767px) { .carousel-img-wrap { height: 205px; } }
     .carousel-img-wrap img {
       width: 100%;
       height: 100%;
@@ -209,8 +212,8 @@
       height: 44px;
       top: 50%;
       transform: translateY(-50%);
-      background-color: var(--surface);
-      border: 2px solid var(--border);
+      background-color: var(--yellow-pastel);
+      border: 2.5px solid var(--surface);
       border-radius: 50%;
       opacity: 0.96;
       margin: 0 10px;
@@ -219,24 +222,24 @@
     }
     .carousel-control-prev:hover,
     .carousel-control-next:hover {
-      background-color: var(--pink-pastel);
-      transform: translateY(-50%) scale(1.08);
+      background-color: var(--mint-pastel);
+      transform: translateY(-50%) scale(1.1);
     }
 
     .carousel-indicators [data-bs-target] {
       width: 10px;
       height: 10px;
       border-radius: 999px;
-      background-color: var(--sky-strong);
+      background-color: var(--pink-strong);
     }
 
     /* Filtros desplegables */
     .filter-card {
       background-color: var(--surface);
-      border: 2px solid var(--border);
+      border: 3px solid var(--lilac-pastel);
       border-radius: 22px;
       padding: 0.95rem;
-      box-shadow: 0 9px 0 var(--pink-pastel);
+      box-shadow: 0 9px 0 var(--lilac-pastel);
     }
 
     .btn-toggle-filtros {
@@ -244,8 +247,8 @@
       color: var(--lilac-strong);
       border: 2px solid #d2c1fa;
       border-radius: 14px;
-      font-weight: 800;
-      font-size: 0.85rem;
+      font-weight: 600;
+      font-size: 0.86rem;
       padding: 0.58rem 0.95rem;
       white-space: nowrap;
       transition: transform 0.2s ease;
@@ -259,6 +262,7 @@
       background-color: var(--bg-canvas);
       padding: 0.58rem 0.9rem;
       color: var(--ink);
+      font-weight: 600;
       transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
     }
     .filter-card .form-control:focus,
@@ -269,23 +273,25 @@
       transform: translateY(-1px);
     }
 
-    /* Tarjetas del catálogo */
+    /* Tarjetas con borde dinámico según el color de cada juego */
     .game-card {
+      --card-color: #3b8ec9;
+      --card-tint: #cfe9ff;
       background-color: var(--surface);
-      border: 2px solid var(--border);
+      border: 3.5px solid var(--card-color);
       border-radius: 22px;
       overflow: hidden;
       cursor: pointer;
       opacity: 0;
+      box-shadow: 0 8px 0 var(--card-tint);
       animation: cardBounce 0.55s cubic-bezier(0.22, 1.25, 0.36, 1) forwards;
       transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
                   box-shadow 0.28s ease,
-                  border-color 0.28s ease;
+                  border-color 0.35s ease;
     }
     .game-card:hover {
-      transform: translateY(-10px) scale(1.02);
-      border-color: var(--sky-strong);
-      box-shadow: 0 11px 0 var(--mint-pastel), 0 18px 26px rgba(44, 62, 80, 0.1);
+      transform: translateY(-10px) scale(1.025);
+      box-shadow: 0 13px 0 var(--card-tint), 0 18px 26px rgba(36, 52, 71, 0.14);
     }
     .game-card:active { transform: translateY(-3px) scale(0.99); }
 
@@ -302,8 +308,9 @@
     .img-box {
       position: relative;
       height: 185px;
-      background-color: var(--sky-pastel);
+      background-color: var(--card-tint);
       overflow: hidden;
+      transition: background-color 0.35s ease;
     }
     @media (max-width: 576px) { .img-box { height: 148px; } }
     .img-box img {
@@ -318,26 +325,27 @@
       position: absolute;
       bottom: 8px;
       left: 8px;
-      background-color: var(--surface);
-      color: var(--sky-strong);
-      border: 1.5px solid var(--sky-pastel);
+      background-color: var(--card-color);
+      color: #ffffff;
+      border: 2px solid var(--surface);
       font-size: 0.68rem;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 10px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      transition: background-color 0.35s ease;
     }
 
     .tag-exp {
       position: absolute;
       top: 8px;
       right: 8px;
-      background-color: var(--lilac-pastel);
-      color: var(--lilac-strong);
-      border: 1.5px solid #d2c1fa;
+      background-color: var(--yellow-pastel);
+      color: var(--yellow-strong);
+      border: 2px solid var(--surface);
       font-size: 0.66rem;
-      font-weight: 800;
+      font-weight: 700;
       padding: 3px 9px;
-      border-radius: 10px;
+      border-radius: 999px;
       animation: pulsePill 2.1s ease-in-out infinite;
     }
     @keyframes pulsePill {
@@ -346,50 +354,43 @@
     }
 
     .spec-chip {
-      background-color: var(--pink-pastel);
-      color: var(--pink-strong);
-      font-size: 0.7rem;
+      background-color: var(--card-tint, var(--pink-pastel));
+      color: var(--ink);
+      font-size: 0.72rem;
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
+      transition: background-color 0.35s ease;
     }
 
-    .price-val { font-size: 1.15rem; font-weight: 800; color: var(--ink); }
-    .price-val small { color: var(--sky-strong); font-weight: 700; }
-
-    .btn-ver-pastel {
-      background-color: var(--sky-pastel);
-      color: var(--sky-strong);
-      border: 1.5px solid #b5dcfa;
-      border-radius: 12px;
-      padding: 0.36rem 0.8rem;
-      font-weight: 800;
-      font-size: 0.78rem;
-      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease;
+    .price-val {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--card-color, var(--sky-strong));
+      transition: color 0.35s ease;
     }
-    .btn-ver-pastel:hover {
-      background-color: var(--pink-pastel);
-      color: var(--pink-strong);
-      border-color: #f4b6cf;
-      transform: scale(1.06);
+    .price-val small {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink);
     }
 
     .btn-page-pastel {
       border-radius: 14px;
-      font-weight: 700;
+      font-weight: 600;
       padding: 0.5rem 1.25rem;
-      border: 2px solid var(--border);
+      border: 2.5px solid var(--surface);
       transition: transform 0.2s ease;
     }
     .btn-page-pastel:not(:disabled):hover { transform: translateY(-2px); }
 
-    /* Contacto y redes (sin WhatsApp de pedidos) */
+    /* Contacto y redes */
     .contact-card {
-      background-color: var(--surface);
-      border: 2px solid var(--border);
-      border-radius: 24px;
+      background-color: var(--mint-pastel);
+      border: 3px solid #9fdcb9;
+      border-radius: 26px;
       padding: 2rem 1.5rem;
-      box-shadow: 0 10px 0 var(--mint-pastel);
+      box-shadow: 0 10px 0 #9fdcb9;
     }
 
     .social-pill {
@@ -398,27 +399,27 @@
       gap: 9px;
       border-radius: 14px;
       padding: 0.7rem 1.25rem;
-      font-weight: 800;
-      font-size: 0.9rem;
+      font-weight: 600;
+      font-size: 0.92rem;
       text-decoration: none;
-      border: 2px solid transparent;
+      border: 2.5px solid var(--surface);
       transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
-    .social-pill:hover { transform: translateY(-3px) scale(1.04); }
-    .social-tiktok { background-color: var(--pink-pastel); color: var(--pink-strong); border-color: #f4b6cf; }
-    .social-ig     { background-color: var(--yellow-pastel); color: var(--yellow-strong); border-color: #f2dc85; }
-    .social-fb     { background-color: var(--sky-pastel); color: var(--sky-strong); border-color: #a9d5fa; }
+    .social-pill:hover { transform: translateY(-3px) scale(1.05); }
+    .social-tiktok { background-color: var(--pink-pastel); color: var(--pink-strong); }
+    .social-ig     { background-color: var(--yellow-pastel); color: var(--yellow-strong); }
+    .social-fb     { background-color: var(--sky-pastel); color: var(--sky-strong); }
 
     .footer-pastel {
-      background-color: var(--surface);
-      border-top: 3px solid var(--pink-pastel);
-      color: var(--muted);
+      background-color: var(--yellow-pastel);
+      border-top: 3px solid #f0d26e;
+      color: var(--ink);
       margin-top: auto;
     }
 
     .empty-box {
       background-color: var(--surface);
-      border: 2px dashed var(--sky-pastel);
+      border: 3px dashed var(--pink-pastel);
       border-radius: 22px;
       padding: 3rem 1.5rem;
       text-align: center;
@@ -433,14 +434,14 @@
   <!-- Navbar -->
   <nav class="navbar navbar-pastel sticky-top">
     <div class="container">
-      <a class="navbar-brand fw-extrabold d-flex align-items-center gap-2 mb-0" href="./index.html" style="font-weight:800;color:var(--ink);">
+      <a class="navbar-brand fw-bold d-flex align-items-center gap-2 mb-0" href="./index.html" style="color:var(--ink);">
         <span id="brand-logo-box" class="brand-logo-wrap">
           <i class="bi bi-dice-5-fill" style="color:var(--pink-strong);"></i>
         </span>
         <span id="brand-name">Juegos de Mesa</span>
       </a>
       <div class="d-flex gap-2">
-        <a href="#novedades" class="nav-pill-link" style="background-color:var(--yellow-pastel);color:var(--yellow-strong);">
+        <a href="#novedades" class="nav-pill-link" style="background-color:var(--pink-pastel);color:var(--pink-strong);">
           <i class="bi bi-stars"></i> Novedades
         </a>
         <a href="#contacto" class="nav-pill-link d-none d-sm-inline-flex align-items-center gap-1" style="background-color:var(--mint-pastel);color:var(--mint-strong);">
@@ -457,13 +458,13 @@
     <span class="shape shape-lilac"></span>
     <span class="shape shape-mint"></span>
     <div class="container position-relative">
-      <div class="pill-tag mb-2" style="background-color:var(--surface);color:var(--sky-strong);">
+      <div class="pill-tag mb-2" style="background-color:var(--yellow-pastel);color:var(--yellow-strong);">
         <i class="bi bi-collection-play-fill"></i> Catálogo interactivo
       </div>
-      <h1 id="hero-title" class="fw-extrabold mb-1" style="font-weight:800;font-size:clamp(1.7rem,4vw,2.55rem);color:var(--ink);">
+      <h1 id="hero-title" class="fw-bold mb-1" style="font-size:clamp(1.8rem,4.2vw,2.7rem);color:var(--ink);">
         Catálogo de Juegos de Mesa
       </h1>
-      <p id="hero-subtitle" class="mb-0" style="max-width:540px;color:var(--muted);">
+      <p id="hero-subtitle" class="mb-0 fw-semibold" style="max-width:540px;color:var(--muted);">
         Explora nuestras novedades, categorías, jugadores y precios de referencia.
       </p>
     </div>
@@ -475,12 +476,12 @@
     <section id="novedades" class="novedades-box mb-4">
       <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
         <div class="d-flex align-items-center gap-2">
-          <span class="pill-tag" style="background-color:var(--pink-pastel);color:var(--pink-strong);">
+          <span class="pill-tag" style="background-color:var(--surface);color:var(--pink-strong);">
             <i class="bi bi-megaphone-fill"></i> Novedades
           </span>
-          <h2 class="h5 fw-extrabold mb-0" style="font-weight:800;">Recién llegados a la vitrina</h2>
+          <h2 class="h5 fw-bold mb-0">Recién llegados a la vitrina</h2>
         </div>
-        <span class="small fw-semibold" style="color:var(--muted);">Desliza o haz clic para ver detalle</span>
+        <span class="small fw-bold" style="color:var(--pink-strong);">Desliza o toca para ver detalles</span>
       </div>
 
       <div id="carouselNovedades" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4200">
@@ -542,7 +543,7 @@
         <i class="bi bi-arrow-left me-1"></i> Anterior
       </button>
       <span id="info-pagina" class="fw-bold small" style="color:var(--muted);">Página 1</span>
-      <button id="btn-next" class="btn btn-page-pastel" style="background-color:var(--yellow-pastel);color:var(--yellow-strong);border-color:#f2dc85;" disabled>
+      <button id="btn-next" class="btn btn-page-pastel" style="background-color:var(--pink-pastel);color:var(--pink-strong);" disabled>
         Siguiente <i class="bi bi-arrow-right ms-1"></i>
       </button>
     </div>
@@ -550,32 +551,32 @@
     <!-- Redes y Contacto -->
     <section id="contacto" class="mt-5 pt-2">
       <div class="contact-card text-center">
-        <span class="pill-tag mb-2" style="background-color:var(--lilac-pastel);color:var(--lilac-strong);">
+        <span class="pill-tag mb-2" style="background-color:var(--surface);color:var(--mint-strong);">
           <i class="bi bi-stars"></i> Comunidad
         </span>
-        <h3 class="fw-extrabold mb-1" style="font-weight:800;">Redes y Contacto</h3>
-        <p class="small mb-4" style="color:var(--muted);">
+        <h3 class="fw-bold mb-1">Redes y Contacto</h3>
+        <p class="small fw-semibold mb-4" style="color:#2b5c42;">
           Síguenos para ver unboxings, partidas y nuevas llegadas.
         </p>
 
         <div id="redes-wrap" class="d-flex flex-wrap justify-content-center gap-2 gap-md-3 mb-3"></div>
-        <div id="info-extra-contacto" class="d-flex flex-wrap justify-content-center gap-3 small pt-2" style="color:var(--muted);"></div>
+        <div id="info-extra-contacto" class="d-flex flex-wrap justify-content-center gap-3 small fw-semibold pt-2" style="color:#2b5c42;"></div>
       </div>
     </section>
   </main>
 
   <!-- Footer -->
   <footer class="footer-pastel py-3">
-    <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small">
-      <div><strong id="footer-brand" style="color:var(--ink);">Juegos de Mesa</strong> · Catálogo digital</div>
+    <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small fw-semibold">
+      <div><strong id="footer-brand">Juegos de Mesa</strong> · Catálogo digital</div>
       <div id="footer-year"></div>
     </div>
   </footer>
 
-  <!-- Modal Detalle (solo consulta, sin WhatsApp) -->
+  <!-- Modal Detalle -->
   <div class="modal fade" id="modalJuego" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content border-0 rounded-4 overflow-hidden shadow-lg">
+      <div id="modal-content-card" class="modal-content rounded-4 overflow-hidden shadow-lg" style="border:4px solid var(--sky-strong);">
         <div class="row g-0">
           <div class="col-md-6" style="background-color:var(--sky-pastel);">
             <img id="m-img" src="" class="w-100 h-100" style="object-fit:cover;min-height:260px;" alt="" />
@@ -587,7 +588,7 @@
             </div>
             <h4 id="m-nombre" class="fw-bold mb-2"></h4>
             <div id="m-specs" class="d-flex flex-wrap gap-2 mb-3"></div>
-            <p id="m-desc" class="small flex-grow-1" style="color:var(--muted);"></p>
+            <p id="m-desc" class="small fw-semibold flex-grow-1" style="color:var(--muted);"></p>
             <div class="d-flex justify-content-between align-items-center pt-3 border-top">
               <div id="m-precio" class="price-val"></div>
               <span id="m-stock" class="badge rounded-pill px-3 py-2" style="background-color:var(--mint-pastel);color:var(--mint-strong);"></span>
@@ -606,6 +607,69 @@
     let novedadesLista = [];
     const modal = new bootstrap.Modal(document.getElementById("modalJuego"));
     const progressBar = document.getElementById("top-progress");
+
+    const PALETA_RESPALDO = [
+      { border: "#3b8ec9", tint: "#d6ecff" },
+      { border: "#d64f85", tint: "#ffd9e8" },
+      { border: "#c98a00", tint: "#fff1b8" },
+      { border: "#1b8a52", tint: "#d4f5e3" },
+      { border: "#6e47c9", tint: "#e7dcff" }
+    ];
+
+    function extraerColorDominante(imgEl, targetEl, idxFallback) {
+      const aplicar = (r, g, b) => {
+        // Suavizar para mantener armonía con el estilo del catálogo
+        const br = Math.max(40, Math.min(205, Math.round(r * 0.88)));
+        const bg = Math.max(40, Math.min(205, Math.round(g * 0.88)));
+        const bb = Math.max(40, Math.min(205, Math.round(b * 0.88)));
+        const tr = Math.round(br * 0.22 + 255 * 0.78);
+        const tg = Math.round(bg * 0.22 + 255 * 0.78);
+        const tb = Math.round(bb * 0.22 + 255 * 0.78);
+        targetEl.style.setProperty("--card-color", `rgb(${br}, ${bg}, ${bb})`);
+        targetEl.style.setProperty("--card-tint", `rgb(${tr}, ${tg}, ${tb})`);
+        targetEl.style.setProperty("--card-accent", `rgb(${br}, ${bg}, ${bb})`);
+      };
+
+      const aplicarRespaldo = () => {
+        const p = PALETA_RESPALDO[idxFallback % PALETA_RESPALDO.length];
+        targetEl.style.setProperty("--card-color", p.border);
+        targetEl.style.setProperty("--card-tint", p.tint);
+        targetEl.style.setProperty("--card-accent", p.border);
+      };
+
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = 24;
+        canvas.height = 24;
+        const ctx = canvas.getContext("2d", { willReadFrequently: true });
+        ctx.drawImage(imgEl, 0, 0, 24, 24);
+        const data = ctx.getImageData(0, 0, 24, 24).data;
+
+        let rSum = 0, gSum = 0, bSum = 0, pesoTotal = 0;
+        for (let i = 0; i < data.length; i += 4) {
+          const r = data[i], g = data[i + 1], b = data[i + 2], a = data[i + 3];
+          if (a < 180) continue;
+          const max = Math.max(r, g, b);
+          const min = Math.min(r, g, b);
+          const sat = max - min;
+          const lum = (r + g + b) / 3;
+          // Ignorar píxeles casi blancos o casi negros para capturar el color real de la caja
+          if (lum > 238 || lum < 22) continue;
+          const peso = 1 + sat / 35;
+          rSum += r * peso;
+          gSum += g * peso;
+          bSum += b * peso;
+          pesoTotal += peso;
+        }
+        if (pesoTotal > 0) {
+          aplicar(rSum / pesoTotal, gSum / pesoTotal, bSum / pesoTotal);
+        } else {
+          aplicarRespaldo();
+        }
+      } catch (e) {
+        aplicarRespaldo();
+      }
+    }
 
     function aplicarMarca() {
       const nombre = typeof TIENDA_NOMBRE !== "undefined" && TIENDA_NOMBRE ? TIENDA_NOMBRE : "Catálogo";
@@ -640,7 +704,7 @@
       if (typeof TIENDA_FACEBOOK !== "undefined" && TIENDA_FACEBOOK) {
         redes.push(`<a class="social-pill social-fb" href="${TIENDA_FACEBOOK}" target="_blank" rel="noopener"><i class="bi bi-facebook fs-5"></i> Facebook</a>`);
       }
-      document.getElementById("redes-wrap").innerHTML = redes.join("") || `<span class="small" style="color:var(--muted);">Redes sociales próximamente.</span>`;
+      document.getElementById("redes-wrap").innerHTML = redes.join("") || `<span class="small fw-semibold" style="color:#2b5c42;">Redes sociales próximamente.</span>`;
 
       const extras = [];
       if (typeof TIENDA_UBICACION !== "undefined" && TIENDA_UBICACION) {
@@ -650,6 +714,16 @@
         extras.push(`<span><i class="bi bi-clock-fill me-1" style="color:var(--sky-strong);"></i>${TIENDA_HORARIO}</span>`);
       }
       document.getElementById("info-extra-contacto").innerHTML = extras.join("");
+    }
+
+    function activarColoresEnContenedor(selectorImagen, selectorTarjeta) {
+      document.querySelectorAll(selectorImagen).forEach((img, idx) => {
+        const card = img.closest(selectorTarjeta);
+        if (!card) return;
+        const procesar = () => extraerColorDominante(img, card, idx);
+        if (img.complete && img.naturalWidth > 0) procesar();
+        else img.addEventListener("load", procesar, { once: true });
+      });
     }
 
     function renderizarCarrusel(items) {
@@ -675,6 +749,7 @@
 
       inner.innerHTML = items.map((j, i) => {
         const img = j.imagen_url || "https://placehold.co/900x500/cfe9ff/2c3e50?text=Novedad";
+        const p = PALETA_RESPALDO[i % PALETA_RESPALDO.length];
         const specs = [
           j.jugadores_min && j.jugadores_max ? `<span class="spec-chip"><i class="bi bi-people-fill"></i> ${j.jugadores_min}-${j.jugadores_max} jug.</span>` : "",
           j.duracion_min ? `<span class="spec-chip"><i class="bi bi-clock-fill"></i> ${j.duracion_min} min</span>` : "",
@@ -683,28 +758,30 @@
 
         return `
           <div class="carousel-item ${i === 0 ? "active" : ""}">
-            <div class="carousel-slide-card row g-0 align-items-center" onclick="abrirDetalleObjeto(novedadesLista[${i}])" style="cursor:pointer;">
+            <div class="carousel-slide-card row g-0 align-items-center" style="--card-color:${p.border};--card-tint:${p.tint};--card-accent:${p.border};cursor:pointer;" onclick="abrirDetalleObjeto(novedadesLista[${i}], this)">
               <div class="col-md-6 carousel-img-wrap">
-                <img src="${img}" alt="${j.nombre}" />
+                <img src="${img}" crossorigin="anonymous" class="novedad-img" alt="${j.nombre}" />
               </div>
               <div class="col-md-6 p-4">
                 <div class="d-flex flex-wrap gap-2 mb-2">
                   <span class="badge rounded-pill px-3 py-2" style="background-color:var(--yellow-pastel);color:var(--yellow-strong);">
                     <i class="bi bi-lightning-charge-fill"></i> Nuevo
                   </span>
-                  <span class="badge rounded-pill px-3 py-2" style="background-color:var(--sky-pastel);color:var(--sky-strong);">
+                  <span class="badge rounded-pill px-3 py-2" style="background-color:var(--card-color);color:#fff;">
                     ${j.categorias?.nombre || "General"}
                   </span>
                 </div>
-                <h3 class="fw-extrabold mb-2" style="font-weight:800;">${j.nombre}</h3>
+                <h3 class="fw-bold mb-2">${j.nombre}</h3>
                 <div class="d-flex flex-wrap gap-2 mb-2">${specs}</div>
-                <p class="small mb-3" style="color:var(--muted);">${j.descripcion || "Disponible en el catálogo de la tienda."}</p>
+                <p class="small fw-semibold mb-3" style="color:var(--muted);">${j.descripcion || "Disponible en el catálogo de la tienda."}</p>
                 <div class="price-val">${Number(j.precio).toFixed(0)} <small>Bs</small></div>
               </div>
             </div>
           </div>
         `;
       }).join("");
+
+      activarColoresEnContenedor(".novedad-img", ".carousel-slide-card");
     }
 
     async function cargarNovedades() {
@@ -728,13 +805,24 @@
       });
     }
 
-    function abrirDetalleObjeto(j) {
+    function abrirDetalleObjeto(j, cardEl) {
       if (!j) return;
+      const color = cardEl ? getComputedStyle(cardEl).getPropertyValue("--card-color").trim() : "#3b8ec9";
+      const modalCard = document.getElementById("modal-content-card");
+      modalCard.style.borderColor = color || "#3b8ec9";
+
       document.getElementById("m-img").src = j.imagen_url || "https://placehold.co/600x400/cfe9ff/2c3e50?text=Sin+foto";
-      document.getElementById("m-cat").textContent = j.categorias?.nombre || "General";
+      const mCat = document.getElementById("m-cat");
+      mCat.textContent = j.categorias?.nombre || "General";
+      mCat.style.backgroundColor = color || "#3b8ec9";
+      mCat.style.color = "#ffffff";
+
       document.getElementById("m-nombre").textContent = j.nombre;
       document.getElementById("m-desc").textContent = j.descripcion || "Consulta disponibilidad en nuestras redes sociales.";
-      document.getElementById("m-precio").innerHTML = `${Number(j.precio).toFixed(2)} <small>Bs</small>`;
+      const mPrecio = document.getElementById("m-precio");
+      mPrecio.style.color = color || "#3b8ec9";
+      mPrecio.innerHTML = `${Number(j.precio).toFixed(2)} <small>Bs</small>`;
+
       const stock = j.stock ?? 0;
       document.getElementById("m-stock").textContent = stock > 0 ? `Stock: ${stock}` : "Agotado";
       document.getElementById("m-specs").innerHTML = [
@@ -745,7 +833,7 @@
       modal.show();
     }
 
-    window.abrirDetalle = (idx) => abrirDetalleObjeto(juegosActuales[idx]);
+    window.abrirDetalle = (idx, cardEl) => abrirDetalleObjeto(juegosActuales[idx], cardEl);
 
     async function cargarJuegos() {
       progressBar.classList.add("active");
@@ -789,19 +877,20 @@
             <div class="empty-box">
               <i class="bi bi-dice-3 display-4" style="color:var(--sky-strong);"></i>
               <h5 class="mt-3 fw-bold">No hay juegos que coincidan</h5>
-              <p class="mb-0" style="color:var(--muted);">Prueba cambiando la búsqueda o los filtros.</p>
+              <p class="mb-0 fw-semibold" style="color:var(--muted);">Prueba cambiando la búsqueda o los filtros.</p>
             </div>
           </div>`;
       } else {
         grid.innerHTML = juegosActuales.map((j, idx) => {
           const img = j.imagen_url || "https://placehold.co/600x400/cfe9ff/2c3e50?text=Sin+foto";
           const delay = Math.min(idx * 0.05, 0.55);
+          const p = PALETA_RESPALDO[idx % PALETA_RESPALDO.length];
 
           return `
             <div class="col-6 col-md-4 col-lg-3">
-              <div class="game-card h-100 d-flex flex-column" style="animation-delay:${delay}s" onclick="abrirDetalle(${idx})">
+              <div class="game-card h-100 d-flex flex-column" style="animation-delay:${delay}s;--card-color:${p.border};--card-tint:${p.tint};" onclick="abrirDetalle(${idx}, this)">
                 <div class="img-box">
-                  <img src="${img}" alt="${j.nombre}" loading="lazy" />
+                  <img src="${img}" crossorigin="anonymous" class="game-thumb" alt="${j.nombre}" loading="lazy" />
                   <span class="tag-cat">${j.categorias?.nombre || "General"}</span>
                   ${j.es_expansion ? `<span class="tag-exp">Expansión</span>` : ""}
                 </div>
@@ -811,20 +900,22 @@
                     ${j.jugadores_min && j.jugadores_max ? `<span class="spec-chip"><i class="bi bi-people-fill"></i> ${j.jugadores_min}-${j.jugadores_max}</span>` : ""}
                     ${j.duracion_min ? `<span class="spec-chip"><i class="bi bi-clock-fill"></i> ${j.duracion_min}m</span>` : ""}
                   </div>
-                  <p class="small flex-grow-1 mb-2 d-none d-sm-block" style="color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">
+                  <p class="small fw-semibold flex-grow-1 mb-2 d-none d-sm-block" style="color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">
                     ${j.descripcion || "Juego de mesa en catálogo."}
                   </p>
-                  <div class="d-flex justify-content-between align-items-center mt-auto gap-1">
+                  <div class="d-flex justify-content-between align-items-center mt-auto">
                     <div class="price-val">${Number(j.precio).toFixed(0)} <small>Bs</small></div>
-                    <button type="button" class="btn btn-ver-pastel" onclick="event.stopPropagation();abrirDetalle(${idx})">
-                      Ver ficha
-                    </button>
+                    <span class="badge rounded-pill" style="background-color:var(--card-tint);color:var(--ink);">
+                      ${(j.stock ?? 0) > 0 ? "Disponible" : "Agotado"}
+                    </span>
                   </div>
                 </div>
               </div>
             </div>
           `;
         }).join("");
+
+        activarColoresEnContenedor(".game-thumb", ".game-card");
       }
 
       const totalPaginas = Math.max(1, Math.ceil((count || 0) / POR_PAGINA));
